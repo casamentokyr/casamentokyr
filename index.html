@@ -8,31 +8,15 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="envelope-overlay">
-    <div class="envelope-stage" id="openEnvelope">
-
-        <div class="flap-layer flap-layer-bottom">
-            <img src="flap-bottom.svg" alt="">
-        </div>
-
-        <div class="flap-layer flap-layer-left">
-            <img src="flap-left.svg" alt="">
-        </div>
-
-        <div class="flap-layer flap-layer-right">
-            <img src="flap-right.svg" alt="">
-        </div>
-
-        <div class="flap-layer flap-layer-top">
-            <img src="flap-top-with-seal.svg" alt="Abrir convite">
-        </div>
-
+    <div id="video-overlay" onclick="iniciarVideo()">
+        <video id="intro-video" playsinline preload="metadata">
+            <source src="apertura.mp4" type="video/mp4">
+            O seu navegador não suporta vídeos.
+        </video>
+        <p id="tap-instruction" class="tap-text">Toque para abrir</p>
     </div>
 
-    <p class="tap-text">Toque para abrir</p>
-</div>
-
-<div id="music-icon" class="music-btn">
+    <div id="music-icon" class="music-btn">
         <img src="play.png" alt="Reproduzir" id="music-img">
     </div>
     <audio id="music" loop>
@@ -66,7 +50,7 @@
                 <p class="names-parents">Sra Carvalho & Sr Carvalho</p>
             </div>
         </div>
-         <h2 class="section-title">Temos a Honra de vos Convidar para celebrar a Nossa União em Matrimónio</h2>
+        <h2 class="section-title">Temos a Honra de vos Convidar para celebrar a Nossa União em Matrimónio</h2>
     </section>
 
     <section class="section fade-in">
@@ -78,28 +62,25 @@
                 <p>11:00 hrs</p>
                 <p>Endereço</p>
             </div>
-            
-          <a href="https://maps.app.goo.gl/i7LBARhN1qPMyVah6" target="_blank" class="btn-map">Ver mapa</a>
-            
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+K%26R+-+Cerim%C3%B3nia+Religiosa&dates=20270522T100000Z/20270522T120000Z&details=Con+mucha+ilusi%C3%B3n+y+gratitud%2C+os+convidamos+a+partilhar+connosco+um+dos+momentos+mais+especiais+das+nossas+vidas%3A+a+nossa+cerim%C3%B3nia+religiosa.%0ANa+presen%C3%A7a+de+Deus%2C+celebraremos+o+amor%2C+a+uni%C3%A3o+e+o+in%C3%ADcio+de+uma+nova+etapa%2C+rodeados+pelas+pessoas+que+mais+amamos.+A+vossa+presen%C3%A7a+tornar%C3%A1+este+dia+ainda+mais+inesquec%C3%ADvel+e+cheio+de+significado.%0AEsperamos+por+voc%C3%AAs+para+juntos+celebrarmos+este+momento+%C3%BAnico%2C+repleto+de+amor%2C+f%C3%A9+e+felicidade.%0A%0A&location=Barcelos,+Portugal" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-map" 
+
+            <a href="https://maps.app.goo.gl/i7LBARhN1qPMyVah6" target="_blank" class="btn-map">Ver mapa</a>
+
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+K%26R+-+Cerim%C3%B3nia+Religiosa&dates=20270522T100000Z/20270522T120000Z&details=Con+mucha+ilusi%C3%B3n+y+gratitud%2C+os+convidamos+a+partilhar+connosco+um+dos+momentos+mais+especiais+das+nossas+vidas%3A+a+nossa+cerim%C3%B3nia+religiosa.%0ANa+presen%C3%A7a+de+Deus%2C+celebraremos+o+amor%2C+a+uni%C3%A3o+e+o+in%C3%ADcio+de+uma+nova+etapa%2C+rodeados+pelas+pessoas+que+mais+amamos.+A+vossa+presen%C3%A7a+tornar%C3%A1+este+dia+ainda+mais+inesquec%C3%ADvel+e+cheio+de+significado.%0AEsperamos+por+voc%C3%AAs+para+juntos+celebrarmos+este+momento+%C3%BAnico%2C+repleto+de+amor%2C+f%C3%A9+e+felicidade.%0A%0A&location=Barcelos,+Portugal"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-map"
                style="background-color: #1F2F44 !important; margin-top: 5px; margin-bottom: 25px;">
                Adicionar ao Calendário
             </a>
-            
+
             <div class="event-info">
                 <h3>Receção dos Noivos</h3>
                 <p>Solar do Paço Eventos</p>
                 <p>13:30 hrs</p>
                 <p>Av. António Gomes Pereira Tebosa, 4705-630 Braga</p>
             </div>
-            
+
             <a href="https://maps.app.goo.gl/2PpT4dTbWy9evZDd6" target="_blank" class="btn-map">Ver mapa</a>
-            
-        
-            
         </div>
     </section>
 
@@ -110,7 +91,7 @@
             <h3>Formal</h3>
             <p>Clique para ver exemplos</p>
         </div>
-        
+
         <div id="dress-gallery" class="gallery-overlay" onclick="closeGalleryOutside(event)">
             <div class="close-gallery-container" onclick="closeGallery()">
                 <span class="close-x">×</span>
@@ -171,7 +152,7 @@
 
     <section class="section fade-in gift-section">
         <h2 class="section-title">Presentes</h2>
-        <div class="gift-container-block"> 
+        <div class="gift-container-block">
             <div class="gift-welcome-message" style="margin-bottom: 25px; padding: 0 10px; text-align: center;">
                 <p style="font-size: 1.05rem; color: #BFD4E6 !important; font-style: italic; line-height: 1.6; margin-bottom: 12px; font-weight: 400;">
                     "A vossa companhia é o nosso maior presente. <br>
@@ -210,16 +191,16 @@
     <section class="section fade-in rsvp-section" id="rsvp-section">
         <h2 class="section-title">Presença</h2>
         <div class="rsvp-container">
-            
+
             <div class="rsvp-card-start" id="rsvp-card-start">
-    <div class="rsvp-icon">
-        <img src="icon-sobres.png" alt="Sobre" class="sobre-img">
-    </div>
-    <h3>Vens celebrar connosco?</h3>
-    <p>Confirma a tua presença aqui</p>
-    <button class="btn-rsvp-open" onclick="showForm()">Confirmar</button>
-</div>
-            
+                <div class="rsvp-icon">
+                    <img src="icon-sobres.png" alt="Sobre" class="sobre-img">
+                </div>
+                <h3>Vens celebrar connosco?</h3>
+                <p>Confirma a tua presença aqui</p>
+                <button class="btn-rsvp-open" onclick="showForm()">Confirmar</button>
+            </div>
+
             <div id="rsvp-form-container" style="display:none;">
                 <form id="rsvpForm" class="formulario">
                     <input type="hidden" id="codigo">
@@ -247,7 +228,7 @@
                         <textarea id="alergias" placeholder="Ej: Celíaco, Amendoim..."></textarea>
                     </div>
                     <div class="campo">
-                        <label >Comentarios</label>
+                        <label>Comentarios</label>
                         <textarea id="comentarios" placeholder="Opcional..."></textarea>
                     </div>
                     <button type="submit" id="btnSubmit" class="botonConfirmar">Confirmar Presença</button>

@@ -6,243 +6,7 @@
     padding: 0;
     box-sizing: border-box;
 }
-/* =========================================
-   INTRODUCCIÓN DEL SOBRE
-   Solo visible en móviles
-========================================= */
 
-html,
-body {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* Bloquea el movimiento de la web mientras el sobre está visible */
-html.envelope-locked,
-body.envelope-locked {
-    position: fixed;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    overflow: hidden !important;
-    overscroll-behavior: none;
-}
-
-/* Oculta el botón de música durante la introducción */
-body.envelope-locked #music-icon {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-}
-
-/* Pantalla completa del sobre */
-#envelope-overlay {
-    position: fixed;
-    inset: 0;
-
-    width: 100vw;
-    width: 100dvw;
-
-    height: 100vh;
-    height: 100dvh;
-
-    margin: 0;
-    padding: 0;
-
-    background: #1F2F44;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    overflow: hidden;
-    overscroll-behavior: none;
-    touch-action: none;
-
-    z-index: 9999999;
-
-    perspective: 1800px;
-
-    transition:
-        opacity 0.9s ease,
-        visibility 0.9s ease;
-}
-
-/* Contenedor de todas las piezas */
-.envelope-stage {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
-    cursor: pointer;
-
-    transform-style: preserve-3d;
-}
-
-/* Cada solapa ocupa toda la pantalla */
-.flap-layer {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    transform-style: preserve-3d;
-    will-change: transform;
-}
-
-/* Agranda los SVG para eliminar los márgenes laterales */
-.flap-layer img {
-    position: absolute;
-
-    top: -5%;
-    left: -18%;
-
-    width: 136%;
-    height: 110%;
-
-    display: block;
-    object-fit: fill;
-
-    margin: 0;
-    padding: 0;
-
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-
-    pointer-events: none;
-}
-
-/* Orden de las piezas */
-.flap-layer-bottom {
-    z-index: 1;
-    transform-origin: bottom center;
-}
-
-.flap-layer-left {
-    z-index: 2;
-    transform-origin: left center;
-}
-
-.flap-layer-right {
-    z-index: 3;
-    transform-origin: right center;
-}
-
-.flap-layer-top {
-    z-index: 4;
-    transform-origin: top center;
-}
-
-/* Animación común */
-.flap-layer-top,
-.flap-layer-bottom,
-.flap-layer-left,
-.flap-layer-right {
-    transition:
-        transform 1.15s cubic-bezier(.22, .61, .36, 1),
-        opacity 0.6s ease;
-}
-
-/* 1. Abre la solapa superior */
-#envelope-overlay.open .flap-layer-top {
-    transform: rotateX(-105deg);
-}
-
-/* 2. Abre las solapas laterales */
-#envelope-overlay.open-sides .flap-layer-left {
-    transform: rotateY(105deg);
-}
-
-#envelope-overlay.open-sides .flap-layer-right {
-    transform: rotateY(-105deg);
-}
-
-/* 3. Abre la solapa inferior */
-#envelope-overlay.open-bottom .flap-layer-bottom {
-    transform: rotateX(105deg);
-}
-
-/* Oculta toda la introducción */
-#envelope-overlay.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* Texto */
-.tap-text {
-    position: absolute;
-
-    left: 50%;
-    bottom: max(28px, env(safe-area-inset-bottom));
-
-    transform: translateX(-50%);
-
-    width: max-content;
-
-    color: #BFD4E6;
-
-    font-family: "Playfair Display", serif;
-    font-size: clamp(1.25rem, 5vw, 1.8rem);
-
-    letter-spacing: 3px;
-
-    z-index: 30;
-
-    pointer-events: none;
-
-    animation: tapPulse 1.8s ease-in-out infinite;
-}
-
-#envelope-overlay.open .tap-text {
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-
-@keyframes tapPulse {
-    0%,
-    100% {
-        opacity: 0.45;
-    }
-
-    50% {
-        opacity: 1;
-    }
-}
-
-/* Desde 769 px no se muestra el sobre */
-@media (min-width: 769px) {
-    #envelope-overlay {
-        display: none !important;
-    }
-
-    html.envelope-locked,
-    body.envelope-locked {
-        position: static;
-        width: auto;
-        height: auto;
-        overflow: auto !important;
-    }
-
-    #music-icon {
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-    }
-}
 :root {
     --primary: #1f2f44;
     --dark: #1f2f44; /* Usaremos este color para el fondo de la página */
@@ -251,16 +15,26 @@ body.envelope-locked #music-icon {
     --card-bg: #bfd4e6;
     --white: #ffffff; /* Texto claro principal */
     --border-color: #1f2f44;
-    --azul-medio:#4f6d8a;
+    --azul-medio: #4f6d8a;
 }
 
+html,
 body {
+    margin: 0;
+    padding: 0;
     font-family: 'Montserrat', sans-serif;
     background: var(--dark); /* FONDO OSCURO */
     color: var(--white);     /* TEXTO CLARO */
     text-align: center;
     overflow-x: hidden;
     line-height: 1.6;
+}
+
+/* Bloquea el scroll de la web mientras esté activa la portada de video */
+html.intro-locked,
+body.intro-locked {
+    overflow: hidden;
+    height: 100%;
 }
 
 .event-card, .dress-card, .timeline-card-final {
@@ -331,7 +105,7 @@ body {
     content: '';
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(31, 47, 68, 0.6); 
+    background: rgba(31, 47, 68, 0.6);
     z-index: 2;
 }
 
@@ -360,9 +134,9 @@ body {
     color: var(--white);
 }
 
-.amp { 
+.amp {
     color: var(--accent); /* Warm Sand */
-    font-style: italic; 
+    font-style: italic;
     font-family: 'Playfair Display', serif;
 }
 
@@ -443,8 +217,8 @@ body {
     text-align: center !important;
 }
 
-.event-info { 
-    margin-bottom: 0 !important; 
+.event-info {
+    margin-bottom: 0 !important;
     text-align: center !important;
 }
 
@@ -452,23 +226,23 @@ body {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 145px !important;            
-    height: 38px !important;            
-    padding: 0 !important;               
-    background: var(--primary);          
+    width: 145px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    background: var(--primary);
     color: var(--white);
     text-decoration: none;
     border-radius: 50px;
     font-weight: 600;
-    font-size: 0.82rem !important;       
-    margin: 15px 5px 25px 5px !important; 
+    font-size: 0.82rem !important;
+    margin: 15px 5px 25px 5px !important;
     transition: all 0.3s;
     vertical-align: middle;
 }
 
-.event-card .btn-map:hover { 
-    background: var(--border-color); 
-    transform: translateY(-2px); 
+.event-card .btn-map:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
 }
 
 /* =========================================
@@ -495,8 +269,8 @@ body {
    ========================================= */
 .gallery-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(31, 47, 68, 0.95); 
-    z-index: 9999999; 
+    background: rgba(31, 47, 68, 0.95);
+    z-index: 9999999;
     display: none;
     flex-direction: column;
     justify-content: center;
@@ -532,10 +306,10 @@ body {
     border-radius: 15px;
     border: 4px solid var(--white);
 }
-.gallery-slide p { 
-    color: var(--white); 
-    margin-top: 20px; 
-    font-weight: bold; 
+.gallery-slide p {
+    color: var(--white);
+    margin-top: 20px;
+    font-weight: bold;
     font-size: 0.6rem;
     background: rgba(0,0,0,0.3);
     padding: 8px 15px;
@@ -546,13 +320,13 @@ body {
    10. ITINERARIO ZIGZAG
    ========================================= */
 .itinerary-card {
-    background: var(--card-bg); 
+    background: var(--card-bg);
     max-width: 800px;
     margin: 0 auto;
     padding: 30px 10px;
     border-radius: 25px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
-    border: 1px solid var(--border-color); 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border: 1px solid var(--border-color);
     position: relative;
     overflow: hidden;
 }
@@ -566,7 +340,7 @@ body {
     content: '';
     position: absolute;
     width: 2px;
-    background-color: var(--accent); 
+    background-color: var(--accent);
     top: 0;
     bottom: 0;
     left: 50%;
@@ -586,8 +360,8 @@ body {
     position: absolute;
     width: 50px;
     height: 50px;
-    background-color: var(--card-bg); 
-    border: 3px solid var(--dark); 
+    background-color: var(--card-bg);
+    border: 3px solid var(--dark);
     border-radius: 50%;
     top: 50%;
     transform: translateY(-50%);
@@ -639,15 +413,15 @@ body {
 }
 .gift-card {
     background-color: transparent !important;
-    width: 320px; 
-    height: 420px; 
+    width: 320px;
+    height: 420px;
     position: relative;
     transform-style: preserve-3d !important; /* Esencial para que el giro funcione */
     transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
     cursor: pointer;
 }
-.gift-card.is-flipped { 
-    transform: rotateY(180deg) !important; 
+.gift-card.is-flipped {
+    transform: rotateY(180deg) !important;
 }
 .gift-front, .gift-back {
     position: absolute;
@@ -663,13 +437,13 @@ body {
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 .gift-front {
-    background-color: var(--card-bg); 
-    border: 3px solid var(--accent); 
+    background-color: var(--card-bg);
+    border: 3px solid var(--accent);
     color: var(--dark);
     z-index: 2;
 }
 .gift-back {
-    background-color: var(--azul-medio); 
+    background-color: var(--azul-medio);
     color: var(--white);
     transform: rotateY(180deg);
     text-align: center;
@@ -687,7 +461,7 @@ body {
 .rsvp-section { background-color: var(--dark); }
 .rsvp-container { max-width: 500px; margin: 0 auto; }
 .rsvp-card-start {
-    background: var(--card-bg); 
+    background: var(--card-bg);
     padding: 50px 30px;
     border-radius: 25px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
@@ -696,7 +470,7 @@ body {
 .rsvp-icon { font-size: 4rem; margin-bottom: 20px; display: block; color: var(--accent); }
 .btn-rsvp-open {
     padding: 15px 40px;
-    background: var(--primary); 
+    background: var(--primary);
     color: var(--white);
     border: none;
     border-radius: 50px;
@@ -709,14 +483,14 @@ body {
 
 /* Tamaño y control de tu icono PNG */
 .sobre-img {
-   display: block;
+    display: block;
     margin: 0 auto;         /* Centra la imagen sola */
     width: 60px;            /* Ajusta este tamaño a tu gusto */
     height: auto;
 }
 
 /* Forzar color azul oscuro en los textos del RSVP */
-#rsvp-card-start h3, 
+#rsvp-card-start h3,
 #rsvp-card-start p {
     color: #1f2f44 !important; /* El color que querías igual al fondo */
     margin: 0;
@@ -734,7 +508,7 @@ body {
 }
 
 .formulario {
-    background: var(--azul-medio); 
+    background: var(--azul-medio);
     padding: 40px;
     border-radius: 25px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
@@ -746,9 +520,9 @@ body {
 .campo label { color: var(--white) !important; }
 
 .input-estilo, textarea {
-    width: 100%; 
-    padding: 15px; 
-    border: 2px solid var(--border-color); 
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-color);
     border-radius: 12px;
     background-color: var(--white) !important;
     color: #333 !important;
@@ -764,7 +538,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--white) !important; 
+    color: var(--white) !important;
 }
 .switch {
     position: relative;
@@ -777,7 +551,7 @@ body {
     position: absolute;
     cursor: pointer;
     top: 0; left: 0; right: 0; bottom: 0;
-    background-color: #ccc; 
+    background-color: #ccc;
     transition: .4s;
     border-radius: 34px;
 }
@@ -823,10 +597,10 @@ input:checked + .slider:before { transform: translateX(24px); }
     right: 25px;
     z-index: 100000;
     display: flex;
-    flex-direction: column;   
+    flex-direction: column;
     align-items: center;
     cursor: pointer;
-    background: rgba(0, 0, 0, 0.6); 
+    background: rgba(0, 0, 0, 0.6);
     padding: 8px 14px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -846,11 +620,11 @@ input:checked + .slider:before { transform: translateX(24px); }
     .section-title { font-size: 1.2rem; }
     .countdown .circle { width: 65px; height: 65px; }
     .parents-container { gap: 20px; }
-    
+
     .event-card .btn-map {
-        width: 130px !important;         
+        width: 130px !important;
         height: 35px !important;
-        font-size: 0.75rem !important; 
+        font-size: 0.75rem !important;
         margin: 12px 3px 20px 3px !important;
     }
 
@@ -870,8 +644,11 @@ input:checked + .slider:before { transform: translateX(24px); }
     .close-gallery-container { top: 15px; right: 15px; padding: 6px 10px; }
     .close-x { font-size: 26px; }
     .close-text { font-size: 0.65rem; }
-}
 
+    .gift-welcome-message p {
+        font-size: 0.95rem !important;
+    }
+}
 
 /* =========================================
    16. ANIMACIÓN REVEAL EFECTO SCROLL (CON ESPACIADO ORIGINAL)
@@ -882,7 +659,7 @@ input:checked + .slider:before { transform: translateX(24px); }
     padding: 80px 20px !important; /* Le devuelve la separación perfecta entre bloques */
     opacity: 0 !important;
     transform: translateY(40px) scale(0.99) !important;
-    transition: opacity 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000), 
+    transition: opacity 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000),
                 transform 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000) !important;
     will-change: transform, opacity;
 }
@@ -931,23 +708,5 @@ input:checked + .slider:before { transform: translateX(24px); }
     .gift-back .mbway-icon {
         width: 20px !important;
         height: 20px !important;
-    }
-}
-
-@media screen and (max-width: 600px) {
-    .gift-welcome-message p {
-        font-size: 0.95rem !important; /* Letra un pelo más pequeña en móviles para que no ocupe toda la pantalla */
-    }
-}
-@media (min-width: 900px) {
-    #envelope-overlay {
-        display: none !important;
-    }
-}
-
-/* Ocultar sobre en ordenador/tablet grande */
-@media (min-width: 769px) {
-    #envelope-overlay {
-        display: none !important;
     }
 }
