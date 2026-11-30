@@ -26,7 +26,7 @@ body {
     background: var(--dark); /* FONDO OSCURO */
     color: var(--white);     /* TEXTO CLARO */
     text-align: center;
-    overflow-x: hidden;
+    overflow-x: clip;
     line-height: 1.6;
 }
 
@@ -651,16 +651,15 @@ input:checked + .slider:before { transform: translateX(24px); }
 .section, .fade-in {
     padding: 80px 20px !important; /* Le devuelve la separación perfecta entre bloques */
     opacity: 0 !important;
-    transform: translateY(40px) scale(0.99) !important;
-    transition: opacity 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000),
-                transform 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000) !important;
+    transform: translateY(25px) !important;
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out !important;
     will-change: transform, opacity;
 }
 
 /* Estado activo cuando entran en la pantalla al hacer scroll */
 .section.visible, .fade-in.visible {
     opacity: 1 !important;
-    transform: translateY(0) scale(1) !important;
+    transform: translateY(0) !important;
 }
 
 /* =========================================

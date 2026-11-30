@@ -2,18 +2,17 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjuQb6qBEXoQCYkWSL94r87hFRcO2RIdCRpad7PRPBHrJRGixBOinmcJJN0HfvmrgF7A/exec";
 const WEDDING_DATE = new Date("May 22, 2027 11:00:00").getTime();
 
-// 2. ANIMACIÓN SCROLL (FADE-IN DINÁMICO SUBIR/BAJAR)
+// 2. ANIMACIÓN SCROLL (APARECE SUAVE Y SE MANTIENE VISIBLE)
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-        } else {
-            entry.target.classList.remove("visible");
+            observer.unobserve(entry.target);
         }
     });
 }, {
-    threshold: 0.15,
-    rootMargin: "-20px 0px -20px 0px"
+    threshold: 0.05,
+    rootMargin: "0px 0px -10px 0px"
 });
 
 document.querySelectorAll(".fade-in, .section").forEach((section) => {
@@ -140,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 aviso.innerHTML = `
                     <h2 style="color: #ffffff; margin-bottom: 15px; font-family: 'Playfair Display', serif;">
-                        ${esConfirmada ? "¡O teu convite foi confirmado!" : "O teu convite foi cancelado"}
+                        ${esConfirmada ? "O teu convite foi confirmado!" : "O teu convite foi cancelado"}
                     </h2>
                     <p style="color: #ffffff; font-size: 1.1em; line-height: 1.6;">
                         Qualquer alteração, por favor contacta diretamente os noivos.
