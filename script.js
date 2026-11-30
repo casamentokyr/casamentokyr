@@ -118,24 +118,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!codigo) return;
 
-    fetch(`${SCRIPT_URL}?codigo=${codigo}`)
+    fetch(`${SCRIPT_URL}?codigo=${encodeURIComponent(codigo)}`)
         .then(res => res.json())
         .then(data => {
             const form = document.getElementById("rsvpForm");
+            const cardStart = document.getElementById("rsvp-card-start");
+            const formContainer = document.getElementById("rsvp-form-container");
+            const estadoActual = (data.confirmado || "").toString().trim().toUpperCase();
 
-            if (data.confirmado === "SI CONFIRMADO" || data.confirmado === "CANCELADO") {
-                const esConfirmada = data.confirmado === "SI CONFIRMADO";
+            if (estadoActual === "SI CONFIRMADO" || estadoActual === "SI" || estadoActual === "CANCELADO") {
+                const esConfirmada = estadoActual === "SI CONFIRMADO" || estadoActual === "SI";
 
-                document.getElementById("rsvp-card-start").style.display = "none";
-                form.style.display = "none";
+                if (cardStart) cardStart.style.display = "none";
+                if (form) form.style.display = "none";
+
+                const previo = document.getElementById("rsvp-aviso-estado");
+                if (previo) previo.remove();
 
                 const aviso = document.createElement("div");
+                aviso.id = "rsvp-aviso-estado";
                 aviso.style.padding = "40px 20px";
                 aviso.style.background = "#4f6d8a";
                 aviso.style.borderRadius = "25px";
                 aviso.style.boxShadow = "0 10px 30px rgba(0,0,0,0.15)";
                 aviso.style.margin = "20px auto";
                 aviso.style.maxWidth = "500px";
+                aviso.style.textAlign = "center";
 
                 aviso.innerHTML = `
                     <h2 style="color: #ffffff; margin-bottom: 15px; font-family: 'Playfair Display', serif;">
@@ -147,8 +155,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div style="margin-top: 20px; font-size: 2.5em;">${esConfirmada ? "🥂" : "✉️"}</div>
                 `;
 
-                document.getElementById("rsvp-form-container").appendChild(aviso);
-                document.getElementById("rsvp-form-container").style.display = "block";
+                if (formContainer) {
+                    formContainer.appendChild(aviso);
+                    formContainer.style.display = "block";
+                }
                 return;
             }
 
@@ -221,5 +231,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     btn.innerText = "Confirmar Presença";
                 }
             });
-        });
+        })
+        .catch(err => console.error("Error al cargar invitado:", err));
 });
