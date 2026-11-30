@@ -30,13 +30,6 @@ body {
     line-height: 1.6;
 }
 
-/* Bloquea el scroll de la web mientras esté activa la portada de video */
-html.intro-locked,
-body.intro-locked {
-    overflow: hidden;
-    height: 100%;
-}
-
 .event-card, .dress-card, .timeline-card-final {
     background: var(--card-bg); /* Azul claro */
     border: 1px solid var(--border-color); /* Borde azul oscuro */

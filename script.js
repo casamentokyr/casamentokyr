@@ -2,56 +2,6 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjuQb6qBEXoQCYkWSL94r87hFRcO2RIdCRpad7PRPBHrJRGixBOinmcJJN0HfvmrgF7A/exec";
 const WEDDING_DATE = new Date("May 22, 2027 11:00:00").getTime();
 
-// --- APERTURA CON VIDEO ---
-const videoOverlay = document.getElementById("video-overlay");
-const introVideo = document.getElementById("intro-video");
-const tapText = document.getElementById("tap-instruction");
-let videoIniciado = false;
-let videoCerrado = false;
-
-function cerrarVideoOverlay() {
-    if (videoCerrado || !videoOverlay) return;
-    videoCerrado = true;
-
-    videoOverlay.classList.add("fade-out");
-    document.documentElement.classList.remove("intro-locked");
-    document.body.classList.remove("intro-locked");
-
-    setTimeout(() => {
-        videoOverlay.style.display = "none";
-    }, 1200);
-}
-
-function iniciarVideo() {
-    if (videoIniciado) return;
-    videoIniciado = true;
-
-    if (tapText) {
-        tapText.style.opacity = "0";
-    }
-
-    if (introVideo) {
-        introVideo.play().catch(() => {
-            // Si el navegador bloquea o no hay archivo aún, cierra suavemente
-            cerrarVideoOverlay();
-        });
-    } else {
-        cerrarVideoOverlay();
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    if (videoOverlay) {
-        document.documentElement.classList.add("intro-locked");
-        document.body.classList.add("intro-locked");
-    }
-
-    if (introVideo) {
-        introVideo.addEventListener("ended", cerrarVideoOverlay);
-        introVideo.addEventListener("error", cerrarVideoOverlay);
-    }
-});
-
 // 2. ANIMACIÓN SCROLL (FADE-IN DINÁMICO SUBIR/BAJAR)
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -74,6 +24,7 @@ document.querySelectorAll(".fade-in, .section").forEach((section) => {
 function openGallery() {
     document.getElementById("dress-gallery").style.display = "flex";
 }
+
 function closeGallery() {
     document.getElementById("dress-gallery").style.display = "none";
 }
