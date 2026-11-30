@@ -123,8 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
         .then(data => {
             const form = document.getElementById("rsvpForm");
 
-            if (data.confirmado === "SI" || data.confirmado === "CANCELADO") {
-                const esConfirmada = data.confirmado === "SI";
+            if (data.confirmado === "SI CONFIRMADO" || data.confirmado === "CANCELADO") {
+                const esConfirmada = data.confirmado === "SI CONFIRMADO";
 
                 document.getElementById("rsvp-card-start").style.display = "none";
                 form.style.display = "none";
