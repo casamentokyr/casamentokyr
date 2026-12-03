@@ -733,6 +733,8 @@ header {
     background-position: center 75% !important;
 }
 
+
+.gift-back a,
 .gift-back a.btn-revolut,
 .gift-back a.btn-revolut:link,
 .gift-back a.btn-revolut:visited,
@@ -740,13 +742,7 @@ header {
 .gift-back a.btn-revolut:focus,
 .gift-back a.btn-revolut:focus-visible,
 .gift-back a.btn-revolut:active,
-a.btn-revolut,
-a.btn-revolut:link,
-a.btn-revolut:visited,
-a.btn-revolut:hover,
-a.btn-revolut:focus,
-a.btn-revolut:focus-visible,
-a.btn-revolut:active {
+a.btn-revolut {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -755,23 +751,13 @@ a.btn-revolut:active {
     padding: 11px 24px !important;
     background-color: var(--primary) !important;
     color: var(--white) !important;
-    border: 0 !important;
-    border-width: 0 !important;
-    border-style: none !important;
+    border: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
     outline: none !important;
     box-shadow: none !important;
-    border-radius: 999px !important;
-    font-family: 'Montserrat', sans-serif !important;
-    font-size: 0.85rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.05em !important;
     text-decoration: none !important;
-    cursor: pointer !important;
-}
-
-.gift-back a.btn-revolut:hover,
-a.btn-revolut:hover {
-    background-color: var(--accent) !important;
-    color: var(--dark) !important;
-    transform: translateY(-1px) !important;
+    border-radius: 999px !important;
 }
