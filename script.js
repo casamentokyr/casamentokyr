@@ -90,8 +90,47 @@ if (musicBtn && music) {
     });
 }
 
+// FUNCIONES AUXILIARES DE CARGA Y AVISO RSVP
+function mostrarCargaRsvp(activo) {
+    const overlay = document.getElementById("rsvpLoadingOverlay");
+    const btn = document.getElementById("btnSubmit");
+    if (overlay) {
+        overlay.classList.toggle("is-active", Boolean(activo));
+        overlay.setAttribute("aria-hidden", activo ? "false" : "true");
+    }
+    if (btn) {
+        btn.disabled = Boolean(activo);
+    }
+}
+
+function mostrarAvisoEnviadoRsvp() {
+    const modal = document.getElementById("rsvpSentModal");
+    if (modal) {
+        modal.classList.add("is-visible");
+    }
+}
+
 // 6. LÓGICA RSVP (Carga de datos, bloqueo y Switch integrado)
 document.addEventListener("DOMContentLoaded", () => {
+    const btnCerrar = document.getElementById("btnCerrarAvisoRsvp");
+    const modal = document.getElementById("rsvpSentModal");
+
+    if (btnCerrar && modal) {
+        btnCerrar.addEventListener("click", () => {
+            modal.classList.remove("is-visible");
+            location.reload();
+        });
+    }
+
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.classList.remove("is-visible");
+                location.reload();
+            }
+        });
+    }
+
     const params = new URLSearchParams(window.location.search);
     const codigo = params.get("codigo") || params.get("guest");
 
@@ -206,6 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 btn.disabled = true;
                 btn.innerText = "A Enviar...";
+                mostrarCargaRsvp(true);
 
                 const formData = {
                     codigo: document.getElementById("codigo").value,
@@ -224,8 +264,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         body: JSON.stringify(formData)
                     });
 
-                    setTimeout(() => location.reload(), 1500);
+                    mostrarCargaRsvp(false);
+                    mostrarAvisoEnviadoRsvp();
+
+                    setTimeout(() => location.reload(), 2500);
                 } catch (err) {
+                    mostrarCargaRsvp(false);
                     alert("Erro ao enviar. Tente novamente.");
                     btn.disabled = false;
                     btn.innerText = "Confirmar Presença";
@@ -234,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .catch(err => console.error("Error al cargar invitado:", err));
 });
+
 function copiarTexto(texto, boton) {
     if (!texto) return;
 
@@ -261,42 +306,3 @@ function copiarFallback(texto) {
     } catch (e) {}
     document.body.removeChild(input);
 }
-
-
-function mostrarCargaRsvp(activo) {
-    const overlay = document.getElementById("rsvpLoadingOverlay");
-    const btn = document.getElementById("btnSubmit");
-    if (overlay) {
-        overlay.classList.toggle("is-active", Boolean(activo));
-        overlay.setAttribute("aria-hidden", activo ? "false" : "true");
-    }
-    if (btn) {
-        btn.disabled = Boolean(activo);
-    }
-}
-
-function mostrarAvisoEnviadoRsvp() {
-    const modal = document.getElementById("rsvpSentModal");
-    if (modal) {
-        modal.classList.add("is-visible");
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    const btnCerrar = document.getElementById("btnCerrarAvisoRsvp");
-    const modal = document.getElementById("rsvpSentModal");
-
-    if (btnCerrar && modal) {
-        btnCerrar.addEventListener("click", () => {
-            modal.classList.remove("is-visible");
-        });
-    }
-
-    if (modal) {
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) {
-                modal.classList.remove("is-visible");
-            }
-        });
-    }
-});
