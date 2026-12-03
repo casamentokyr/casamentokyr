@@ -733,25 +733,30 @@ header {
     background-position: center 85% !important;
 }
 
-.btn-revolut {
+.gift-back a.btn-revolut,
+a.btn-revolut {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 10px;
-    padding: 10px 24px;
-    background: transparent;
-    color: #4f6d8a;
-    border: 1px solid #4f6d8a;
+    margin-top: 12px;
+    padding: 11px 24px;
+    background-color: #4f6d8a !important;
+    color: #ffffff !important;
+    border: 1px solid #4f6d8a !important;
     border-radius: 999px;
     font-family: inherit;
     font-size: 0.85rem;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     text-decoration: none;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
-.btn-revolut:hover {
-    background-color: #4f6d8a;
-    color: #ffffff;
+.gift-back a.btn-revolut:hover,
+a.btn-revolut:hover {
+    background-color: #3b536b !important;
+    border-color: #3b536b !important;
+    color: #ffffff !important;
     transform: translateY(-1px);
 }
