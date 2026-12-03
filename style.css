@@ -732,3 +732,26 @@ header img {
 header {
     background-position: center 85% !important;
 }
+
+.btn-revolut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px 24px;
+    background: transparent;
+    color: #4f6d8a;
+    border: 1px solid #4f6d8a;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-revolut:hover {
+    background-color: #4f6d8a;
+    color: #ffffff;
+    transform: translateY(-1px);
+}

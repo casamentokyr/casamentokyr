@@ -234,3 +234,34 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .catch(err => console.error("Error al cargar invitado:", err));
 });
+
+function copiarTexto(texto, boton) {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(() => mostrarCopiado(boton)).catch(() => copiarFallback(texto, boton));
+    } else {
+        copiarFallback(texto, boton);
+    }
+}
+
+function copiarFallback(texto, boton) {
+    const input = document.createElement("textarea");
+    input.value = texto;
+    input.style.position = "fixed";
+    input.style.opacity = "0";
+    document.body.appendChild(input);
+    input.focus();
+    input.select();
+    try {
+        document.execCommand("copy");
+        mostrarCopiado(boton);
+    } catch (e) {}
+    document.body.removeChild(input);
+}
+
+function mostrarCopiado(boton) {
+    const original = boton.innerText;
+    boton.innerText = "Copiado ✓";
+    setTimeout(() => {
+        boton.innerText = original;
+    }, 2000);
+}
