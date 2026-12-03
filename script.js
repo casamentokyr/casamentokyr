@@ -306,3 +306,49 @@ function copiarFallback(texto) {
     } catch (e) {}
     document.body.removeChild(input);
 }
+
+// Lógica del carrusel de fotos
+    const track = document.getElementById("carouselTrack");
+    const prevBtn = document.getElementById("carouselPrev");
+    const nextBtn = document.getElementById("carouselNext");
+    const dotsContainer = document.getElementById("carouselDots");
+
+    if (track && prevBtn && nextBtn && dotsContainer) {
+        const slides = Array.from(track.children);
+        let currentIndex = 0;
+        let touchStartX = 0;
+
+        dotsContainer.innerHTML = "";
+        slides.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "carousel-dot" + (idx === 0 ? " is-active" : "");
+            dot.setAttribute("aria-label", `Ir para foto ${idx + 1}`);
+            dot.addEventListener("click", () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsContainer.children);
+
+        function goToSlide(index) {
+            if (!slides.length) return;
+            currentIndex = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle("is-active", i === currentIndex));
+        }
+
+        prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+        track.addEventListener("touchstart", (e) => {
+            touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        track.addEventListener("touchend", (e) => {
+            const diffX = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(diffX) > 40) {
+                if (diffX < 0) goToSlide(currentIndex + 1);
+                else goToSlide(currentIndex - 1);
+            }
+        }, { passive: true });
+    }
