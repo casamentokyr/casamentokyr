@@ -307,16 +307,18 @@ function copiarFallback(texto) {
     document.body.removeChild(input);
 }
 
-// Lógica del carrusel de fotos
+// Lógica del carrusel de fotos (avance cada 2s + flechas)
     const track = document.getElementById("carouselTrack");
     const prevBtn = document.getElementById("carouselPrev");
     const nextBtn = document.getElementById("carouselNext");
     const dotsContainer = document.getElementById("carouselDots");
+    const carouselEl = document.querySelector(".photo-carousel");
 
     if (track && prevBtn && nextBtn && dotsContainer) {
         const slides = Array.from(track.children);
         let currentIndex = 0;
         let touchStartX = 0;
+        let autoPlayTimer = null;
 
         dotsContainer.innerHTML = "";
         slides.forEach((_, idx) => {
@@ -324,7 +326,10 @@ function copiarFallback(texto) {
             dot.type = "button";
             dot.className = "carousel-dot" + (idx === 0 ? " is-active" : "");
             dot.setAttribute("aria-label", `Ir para foto ${idx + 1}`);
-            dot.addEventListener("click", () => goToSlide(idx));
+            dot.addEventListener("click", () => {
+                goToSlide(idx);
+                restartAutoPlay();
+            });
             dotsContainer.appendChild(dot);
         });
 
@@ -337,11 +342,44 @@ function copiarFallback(texto) {
             dots.forEach((d, i) => d.classList.toggle("is-active", i === currentIndex));
         }
 
-        prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
-        nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+        function startAutoPlay() {
+            stopAutoPlay();
+            if (slides.length > 1) {
+                autoPlayTimer = setInterval(() => {
+                    goToSlide(currentIndex + 1);
+                }, 3500);
+            }
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+        }
+
+        function restartAutoPlay() {
+            startAutoPlay();
+        }
+
+        prevBtn.addEventListener("click", () => {
+            goToSlide(currentIndex - 1);
+            restartAutoPlay();
+        });
+
+        nextBtn.addEventListener("click", () => {
+            goToSlide(currentIndex + 1);
+            restartAutoPlay();
+        });
+
+        if (carouselEl) {
+            carouselEl.addEventListener("mouseenter", stopAutoPlay);
+            carouselEl.addEventListener("mouseleave", startAutoPlay);
+        }
 
         track.addEventListener("touchstart", (e) => {
             touchStartX = e.touches[0].clientX;
+            stopAutoPlay();
         }, { passive: true });
 
         track.addEventListener("touchend", (e) => {
@@ -350,11 +388,8 @@ function copiarFallback(texto) {
                 if (diffX < 0) goToSlide(currentIndex + 1);
                 else goToSlide(currentIndex - 1);
             }
+            restartAutoPlay();
         }, { passive: true });
-    }
 
-    document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".fade-in, .section").forEach((section) => {
-        observer.observe(section);
-    });
-});
+        startAutoPlay();
+    }
