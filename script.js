@@ -236,14 +236,25 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function copiarTexto(texto, boton) {
+    if (!texto) return;
+
     if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(texto).then(() => mostrarCopiado(boton)).catch(() => copiarFallback(texto, boton));
+        navigator.clipboard.writeText(texto).catch(() => copiarFallback(texto));
     } else {
-        copiarFallback(texto, boton);
+        copiarFallback(texto);
+    }
+
+    if (boton) {
+        boton.classList.remove("copiado");
+        void boton.offsetWidth;
+        boton.classList.add("copiado");
+        setTimeout(() => {
+            boton.classList.remove("copiado");
+        }, 600);
     }
 }
 
-function copiarFallback(texto, boton) {
+function copiarFallback(texto) {
     const input = document.createElement("textarea");
     input.value = texto;
     input.style.position = "fixed";
@@ -253,15 +264,6 @@ function copiarFallback(texto, boton) {
     input.select();
     try {
         document.execCommand("copy");
-        mostrarCopiado(boton);
     } catch (e) {}
     document.body.removeChild(input);
-}
-
-function mostrarCopiado(boton) {
-    const original = boton.innerText;
-    boton.innerText = "Copiado ✓";
-    setTimeout(() => {
-        boton.innerText = original;
-    }, 2000);
 }

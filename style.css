@@ -763,8 +763,14 @@ a.btn-revolut {
 }
 
 
-
 .gift-back .btn-copy,
+.gift-back .btn-copy:link,
+.gift-back .btn-copy:visited,
+.gift-back .btn-copy:hover,
+.gift-back .btn-copy:focus,
+.gift-back .btn-copy:focus-visible,
+.gift-back .btn-copy:active,
+.gift-back .btn-copy.copiado,
 .btn-copy {
     display: inline-flex !important;
     align-items: center !important;
@@ -781,26 +787,23 @@ a.btn-revolut {
     border-radius: 50% !important;
     cursor: pointer !important;
     vertical-align: middle !important;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
 }
 
-.gift-back .btn-copy:hover,
-.gift-back .btn-copy:focus,
-.gift-back .btn-copy:active,
-.btn-copy:hover,
-.btn-copy:focus,
-.btn-copy:active {
-    background-color: var(--accent, #c7d9e8) !important;
-    color: var(--dark, #1f2f44) !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    transform: translateY(-1px) !important;
+.gift-back .btn-copy.copiado,
+.gift-back .btn-copy:active {
+    transform: scale(0.94) !important;
+    background-color: var(--primary, #1f2f44) !important;
+    color: var(--white, #ffffff) !important;
 }
 
-.btn-copy svg {
-    width: 14px;
-    height: 14px;
-    stroke: currentColor;
-    pointer-events: none;
+.gift-back .btn-copy svg {
+    display: block !important;
+    width: 14px !important;
+    height: 14px !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+    pointer-events: none !important;
 }
