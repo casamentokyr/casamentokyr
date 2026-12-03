@@ -719,3 +719,16 @@ input:checked + .slider:before { transform: translateX(24px); }
         height: 20px !important;
     }
 }
+.hero-img,
+.hero img,
+.portada img,
+header img {
+    object-fit: cover !important;
+    object-position: center 85% !important;
+}
+
+.hero,
+.portada,
+header {
+    background-position: center 85% !important;
+}
