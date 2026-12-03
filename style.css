@@ -784,7 +784,7 @@ a.btn-revolut:active {
     padding: 4px 12px !important;
     background-color: var(--primary) !important;
     color: var(--white) !important;
-    border: 1px solid var(--accent) !important;
+    border: none !important;
     border-radius: 999px !important;
     font-family: 'Montserrat', sans-serif !important;
     font-size: 0.75rem !important;
