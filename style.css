@@ -761,3 +761,46 @@ a.btn-revolut {
     text-decoration: none !important;
     border-radius: 999px !important;
 }
+
+
+
+.gift-back .btn-copy,
+.btn-copy {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    margin-left: 6px !important;
+    background-color: var(--primary, #1f2f44) !important;
+    color: var(--white, #ffffff) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    vertical-align: middle !important;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease !important;
+}
+
+.gift-back .btn-copy:hover,
+.gift-back .btn-copy:focus,
+.gift-back .btn-copy:active,
+.btn-copy:hover,
+.btn-copy:focus,
+.btn-copy:active {
+    background-color: var(--accent, #c7d9e8) !important;
+    color: var(--dark, #1f2f44) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-copy svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    pointer-events: none;
+}

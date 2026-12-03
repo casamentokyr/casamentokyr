@@ -144,24 +144,33 @@
                         <h3>Mesa de Presentes</h3>
                         <p>Clique para ver opções</p>
                     </div>
-                 <div class="gift-back">
-    <div class="bank-data" onclick="event.stopPropagation()">
-        <h3>Dados Bancários</h3>
-        <p><strong>👤 Nome:</strong> Katherine Goncalves</p>
-        <p>
-            <strong>💳 IBAN:</strong> PT50 3560 0001 9001 8670 0949 6
-            <button type="button" class="btn-copy" onclick="copiarTexto('PT50356000019001867009496', this)">Copiar</button>
-        </p>
-        <p>
-            <strong>🏦 BIC/SWIFT:</strong> REVOPTP2
-            <button type="button" class="btn-copy" onclick="copiarTexto('REVOPTP2', this)">Copiar</button>
-        </p>
-        <a href="https://revolut.me/k_goncalves98" target="_blank" rel="noopener" class="btn-revolut">
-            Enviar via Revolut (@k_goncalves98)
-        </a>
-    </div>
-    <p class="close-msg">Clique para fechar</p>
-</div>
+              <div class="gift-back">
+                    <div class="bank-data" onclick="event.stopPropagation()">
+                        <h3>Dados Bancários</h3>
+                        <p><strong>👤 Nome:</strong> Katherine Goncalves</p>
+                        <p>
+                            <strong>💳 IBAN:</strong> PT50 3560 0001 9001 8670 0949 6
+                            <button type="button" class="btn-copy" aria-label="Copiar IBAN" onclick="copiarTexto('PT50356000019001867009496', this)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </p>
+                        <p>
+                            <strong>🏦 BIC/SWIFT:</strong> REVOPTP2
+                            <button type="button" class="btn-copy" aria-label="Copiar BIC/SWIFT" onclick="copiarTexto('REVOPTP2', this)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </p>
+                        <a href="https://revolut.me/k_goncalves98" target="_blank" rel="noopener" class="btn-revolut">
+                            Enviar via Revolut (@k_goncalves98)
+                        </a>
+                    </div>
+                    <p class="close-msg">Clique para fechar</p>
                 </div>
             </div>
         </div>
