@@ -352,3 +352,9 @@ function copiarFallback(texto) {
             }
         }, { passive: true });
     }
+
+    document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".fade-in, .section").forEach((section) => {
+        observer.observe(section);
+    });
+});

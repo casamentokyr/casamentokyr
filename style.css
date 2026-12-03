@@ -1051,3 +1051,7 @@ a.btn-revolut {
     background: var(--accent, #D8CFC4);
     transform: scale(1.15);
 }
+
+.photo-carousel-section {
+    opacity: 1 !important;
+}
