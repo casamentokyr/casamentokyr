@@ -724,39 +724,78 @@ input:checked + .slider:before { transform: translateX(24px); }
 .portada img,
 header img {
     object-fit: cover !important;
-    object-position: center 85% !important;
+    object-position: center 75% !important;
 }
 
 .hero,
 .portada,
 header {
-    background-position: center 85% !important;
+    background-position: center 75% !important;
 }
 
+/* =========================================
+   REVOLUT Y BOTONES COPIAR EN TARJETA REGALO
+   ========================================= */
 .gift-back a.btn-revolut,
-a.btn-revolut {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 12px;
-    padding: 11px 24px;
-    background-color: #4f6d8a !important;
-    color: #ffffff !important;
-    border: 1px solid #4f6d8a !important;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.2s ease;
+.gift-back a.btn-revolut:link,
+.gift-back a.btn-revolut:visited,
+a.btn-revolut,
+a.btn-revolut:link,
+a.btn-revolut:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    margin-top: 12px !important;
+    padding: 11px 24px !important;
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 999px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease !important;
 }
 
 .gift-back a.btn-revolut:hover,
-a.btn-revolut:hover {
-    background-color: #3b536b !important;
-    border-color: #3b536b !important;
-    color: #ffffff !important;
-    transform: translateY(-1px);
+.gift-back a.btn-revolut:focus,
+.gift-back a.btn-revolut:active,
+a.btn-revolut:hover,
+a.btn-revolut:focus,
+a.btn-revolut:active {
+    background-color: var(--accent) !important;
+    color: var(--dark) !important;
+    border-color: var(--accent) !important;
+    transform: translateY(-1px) !important;
+}
+
+.gift-back .btn-copy,
+.btn-copy {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-left: 6px !important;
+    padding: 4px 12px !important;
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 999px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    cursor: pointer !important;
+    transition: background-color 0.25s ease, color 0.25s ease !important;
+}
+
+.gift-back .btn-copy:hover,
+.btn-copy:hover {
+    background-color: var(--accent) !important;
+    color: var(--dark) !important;
 }
