@@ -189,20 +189,20 @@
                 <button class="btn-rsvp-open" onclick="showForm()">Confirmar</button>
             </div>
 
-            <div id="rsvp-form-container" style="display:none;">
+           <div id="rsvp-form-container" style="display:none;">
                 <form id="rsvpForm" class="formulario">
                     <input type="hidden" id="codigo">
-                    <div class="campo">
-                        <label>Nome</label>
+                    <div class="campo campo-nombre-invitado">
+                        <label for="nombre">Nome</label>
                         <input type="text" id="nombre" readonly class="input-readonly">
                     </div>
                     <div class="campo">
-                        <label>Adultos</label>
+                        <label for="adultos">Adultos</label>
                         <select id="adultos" class="input-estilo" required></select>
                     </div>
                     <div id="contenedorNinosDinamico"></div>
                     <div class="campo">
-                        <label>¿Tienen alguna alergia?</label>
+                        <label for="switchAlergia">Tem alguma alergia?</label>
                         <div class="switch-container">
                             <label class="switch">
                                 <input type="checkbox" id="switchAlergia">
@@ -212,17 +212,18 @@
                         </div>
                     </div>
                     <div class="campo" id="campoAlergiaTexto">
-                        <label>Especificar alergia</label>
-                        <textarea id="alergias" placeholder="Ej: Celíaco, Amendoim..."></textarea>
+                        <label for="alergias">Especificar alergia</label>
+                        <textarea id="alergias" placeholder="Ex.: Celíaco, Amendoim..."></textarea>
                     </div>
                     <div class="campo">
-                        <label>Comentarios</label>
+                        <label for="comentarios">Comentarios</label>
                         <textarea id="comentarios" placeholder="Opcional..."></textarea>
                     </div>
                     <button type="submit" id="btnSubmit" class="botonConfirmar">Confirmar Presença</button>
                 </form>
             </div>
         </div>
+    </section>
     </section>
     <script src="script.js"></script>
 </body>

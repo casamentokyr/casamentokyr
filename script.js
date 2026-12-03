@@ -234,7 +234,6 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .catch(err => console.error("Error al cargar invitado:", err));
 });
-
 function copiarTexto(texto, boton) {
     if (!texto) return;
 
@@ -245,12 +244,7 @@ function copiarTexto(texto, boton) {
     }
 
     if (boton) {
-        boton.classList.remove("copiado");
-        void boton.offsetWidth;
-        boton.classList.add("copiado");
-        setTimeout(() => {
-            boton.classList.remove("copiado");
-        }, 600);
+        boton.blur();
     }
 }
 
