@@ -814,3 +814,30 @@ a.btn-revolut {
     fill: none !important;
     pointer-events: none !important;
 }
+
+/* Etiquetas y textos del formulario en blanco */
+.formulario .campo,
+.formulario .campo label,
+.formulario .switch-container,
+.formulario #textoAlergia {
+    color: var(--white, #ffffff) !important;
+}
+
+/* Solo el nombre del invitado en color arena, grande y con tipografía elegante */
+.input-readonly,
+#nombre {
+    background: transparent !important;
+    color: var(--accent, #D8CFC4) !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-size: 1.55rem !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.25 !important;
+    padding: 4px 0 !important;
+    margin-bottom: 12px;
+    pointer-events: none;
+    text-align: left;
+}
