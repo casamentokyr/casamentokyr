@@ -261,3 +261,42 @@ function copiarFallback(texto) {
     } catch (e) {}
     document.body.removeChild(input);
 }
+
+
+function mostrarCargaRsvp(activo) {
+    const overlay = document.getElementById("rsvpLoadingOverlay");
+    const btn = document.getElementById("btnSubmit");
+    if (overlay) {
+        overlay.classList.toggle("is-active", Boolean(activo));
+        overlay.setAttribute("aria-hidden", activo ? "false" : "true");
+    }
+    if (btn) {
+        btn.disabled = Boolean(activo);
+    }
+}
+
+function mostrarAvisoEnviadoRsvp() {
+    const modal = document.getElementById("rsvpSentModal");
+    if (modal) {
+        modal.classList.add("is-visible");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const btnCerrar = document.getElementById("btnCerrarAvisoRsvp");
+    const modal = document.getElementById("rsvpSentModal");
+
+    if (btnCerrar && modal) {
+        btnCerrar.addEventListener("click", () => {
+            modal.classList.remove("is-visible");
+        });
+    }
+
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                modal.classList.remove("is-visible");
+            }
+        });
+    }
+});

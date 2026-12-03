@@ -176,6 +176,7 @@
         </div>
     </section>
 
+
     <section class="section fade-in rsvp-section" id="rsvp-section">
         <h2 class="section-title">Presença</h2>
         <div class="rsvp-container">
@@ -224,6 +225,25 @@
             </div>
         </div>
     </section>
+
+    <!-- Overlay de carga al confirmar presencia -->
+    <div id="rsvpLoadingOverlay" class="rsvp-loading-overlay" aria-hidden="true">
+        <div class="rsvp-loading-box">
+            <div class="rsvp-spinner"></div>
+            <p>A enviar a sua confirmação...</p>
+        </div>
+    </div>
+
+    <!-- Aviso centrado en mitad de la pantalla tras enviar -->
+    <div id="rsvpSentModal" class="rsvp-sent-modal" role="dialog" aria-modal="true" aria-labelledby="rsvpSentTitle">
+        <div class="rsvp-sent-card">
+            <span class="rsvp-sent-icon" aria-hidden="true">✓</span>
+            <h3 id="rsvpSentTitle">Confirmação enviada aos noivos</h3>
+            <p>A sua presença foi registada e enviada com sucesso.</p>
+            <button type="button" id="btnCerrarAvisoRsvp" class="rsvp-sent-btn">Fechar</button>
+        </div>
+    </div>
+
     </section>
     <script src="script.js"></script>
 </body>
