@@ -1100,3 +1100,71 @@ a.btn-revolut {
 .carousel-dots {
     display: none !important;
 }
+
+/* Flechas de contraste limpio y elegante sobre fondo transparente */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(216, 207, 196, 0.55);
+    border-radius: 50%;
+    background: rgba(245, 240, 234, 0.92);
+    color: #1f2f44;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(10, 18, 28, 0.22);
+    backdrop-filter: blur(4px);
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+    background: #ffffff;
+    border-color: rgba(216, 207, 196, 0.95);
+    color: #152232;
+}
+
+.carousel-btn.prev {
+    left: 12px;
+}
+
+.carousel-btn.next {
+    right: 12px;
+}
+
+@media (max-width: 600px) {
+    .photo-carousel-section {
+        padding: 28px 12px;
+    }
+
+    .photo-carousel {
+        max-width: 92vw;
+    }
+
+    #carouselTrack img,
+    .carousel-slide img {
+        height: 340px;
+    }
+
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .carousel-btn.prev {
+        left: 8px;
+    }
+
+    .carousel-btn.next {
+        right: 8px;
+    }
+}

@@ -71,22 +71,63 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// 5. MÚSICA (Solo al pulsar el botón manualmente)
+// 5. MÚSICA (Intento automático + arranque en primera interacción + botón manual)
 const music = document.getElementById("music");
 const musicBtn = document.getElementById("music-icon");
 const musicImg = document.getElementById("music-img");
 let isPlaying = false;
 
+function actualizarEstadoMusica(reproduciendo) {
+    isPlaying = reproduciendo;
+    if (musicImg) {
+        musicImg.src = isPlaying ? "pause.png" : "play.png";
+    }
+}
+
+function intentarReproducirMusica() {
+    if (!music || isPlaying) return;
+    music.play().then(() => {
+        actualizarEstadoMusica(true);
+    }).catch(() => {
+        actualizarEstadoMusica(false);
+    });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    intentarReproducirMusica();
+});
+
+function activarEnPrimeraInteraccion() {
+    if (!music || isPlaying) return;
+    music.play().then(() => {
+        actualizarEstadoMusica(true);
+        quitarListenersInteraccion();
+    }).catch(() => {});
+}
+
+function quitarListenersInteraccion() {
+    document.removeEventListener("click", activarEnPrimeraInteraccion);
+    document.removeEventListener("touchstart", activarEnPrimeraInteraccion);
+    document.removeEventListener("keydown", activarEnPrimeraInteraccion);
+}
+
+document.addEventListener("click", activarEnPrimeraInteraccion, { passive: true });
+document.addEventListener("touchstart", activarEnPrimeraInteraccion, { passive: true });
+document.addEventListener("keydown", activarEnPrimeraInteraccion);
+
 if (musicBtn && music) {
-    musicBtn.addEventListener("click", () => {
+    musicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        quitarListenersInteraccion();
+
         if (!isPlaying) {
-            music.play().catch(e => console.log("Error:", e));
-            if (musicImg) musicImg.src = "pause.png";
+            music.play().then(() => {
+                actualizarEstadoMusica(true);
+            }).catch(err => console.log("Error:", err));
         } else {
             music.pause();
-            if (musicImg) musicImg.src = "play.png";
+            actualizarEstadoMusica(false);
         }
-        isPlaying = !isPlaying;
     });
 }
 
