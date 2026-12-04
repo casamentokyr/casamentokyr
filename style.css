@@ -1068,7 +1068,7 @@ a.btn-revolut {
     overflow: hidden;
     border-radius: 22px;
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
-    background: #e6dfd5; /* Arena claro */
+    background: transparent;
 }
 
 #carouselTrack img,
@@ -1077,7 +1077,7 @@ a.btn-revolut {
     width: 100%;
     height: 430px; /* Altura en ordenador */
     object-fit: contain;
-    background: #e6dfd5; /* Mismo tono claro detrás de la imagen */
+    background: transparent;
 }
 
 /* Ajuste en teléfonos (va al final para que prevalezca en pantallas pequeñas) */
