@@ -90,13 +90,13 @@ body {
 .hero img,
 .portada img,
 header img {
-    position: absolute;
+  position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover !important;
-    object-position: center 75% !important;
+    object-position: center 88% !important;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
 }
@@ -106,7 +106,8 @@ header img {
     .hero img,
     .portada img,
     header img {
-        object-position: center 80% !important;
+        object-position: center 92% !important;
+        transform: scale(1.12);
     }
 }
 
