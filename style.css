@@ -30,8 +30,6 @@ body {
     line-height: 1.6;
 }
 
-
-
 .hero-img {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -90,14 +88,15 @@ body {
 }
 
 /* =========================================
-   3. HERO SECTION
+   3. HERO SECTION (FECHA + CUENTA ATRÁS ABAJO)
    ========================================= */
 .hero {
     position: relative;
     height: 100vh;
+    min-height: 560px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     color: var(--white); /* Texto blanco por defecto */
     overflow: hidden;
 }
@@ -120,11 +119,29 @@ body {
 }
 
 .hero-content {
+    position: relative;
     z-index: 3; /* Por encima del overlay */
     text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-    padding: 0 20px;
+    padding: 72px 20px 36px;
     width: 100%;
     max-width: 800px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-top {
+    margin-top: 18px;
+}
+
+.hero-bottom {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
 .subtitle {
@@ -154,7 +171,7 @@ body {
     font-size: 1.8rem;
     font-weight: 300;
     letter-spacing: 5px; /* Más espaciado */
-    margin-top: 10px;
+    margin-top: 0;
     color: var(--white);
     text-transform: uppercase;
 }
@@ -166,7 +183,7 @@ body {
     display: flex;
     justify-content: center;
     gap: 15px;
-    margin-top: 30px;
+    margin-top: 0;
 }
 .countdown .circle {
     width: 85px;
@@ -632,7 +649,20 @@ input:checked + .slider:before { transform: translateX(24px); }
    15. MEDIA QUERIES RESPONSIVE
    ========================================= */
 @media screen and (max-width: 600px) {
+    .hero-content {
+        padding: 56px 14px 28px;
+    }
+
+    .hero-top {
+        margin-top: 10px;
+    }
+
+    .hero-bottom {
+        gap: 10px;
+    }
+
     .hero h1 { font-size: 2.5rem; }
+    .date-hero { font-size: 1.25rem; letter-spacing: 3px; }
     .section-title { font-size: 1.2rem; }
     .countdown .circle { width: 65px; height: 65px; }
     .parents-container { gap: 20px; }
@@ -738,7 +768,6 @@ header img {
 header {
     background-position: center 75% !important;
 }
-
 
 .gift-back a,
 .gift-back a.btn-revolut,
@@ -847,7 +876,6 @@ a.btn-revolut {
     fill: none !important;
     pointer-events: none !important;
 }
-
 
 /* Cargando al pulsar Confirmar Presença */
 .rsvp-loading-overlay {
@@ -962,7 +990,6 @@ a.btn-revolut {
     cursor: pointer;
 }
 
-
 /* Carrusel de fotos antes de Presença */
 .photo-carousel-section {
     max-width: 620px;
@@ -983,7 +1010,7 @@ a.btn-revolut {
     overflow: hidden;
     border-radius: 22px;
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
-    background: var(--azul-medio, #4f6d8a);
+    background: transparent;
 }
 
 #carouselTrack,
@@ -1010,90 +1037,9 @@ a.btn-revolut {
 .carousel-slide img {
     display: block;
     width: 100%;
-    height: 430px;
-    object-fit: contain; /* Muestra la foto entera sin recortar bordes */
-    background: rgba(31, 47, 68, 0.45); /* Fondo suave para los bordes cuando la foto es vertical */
-}
-
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(31, 47, 68, 0.85);
-    color: var(--accent, #D8CFC4);
-    font-size: 1.1rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.carousel-btn.prev {
-    left: 12px;
-}
-
-.carousel-btn.next {
-    right: 12px;
-}
-
-.carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.carousel-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    background: rgba(216, 207, 196, 0.35);
-}
-
-.carousel-dot.is-active {
-    background: var(--accent, #D8CFC4);
-    transform: scale(1.15);
-}
-
-.carousel-viewport {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 22px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
-    background: transparent;
-}
-
-#carouselTrack img,
-.carousel-slide img {
-    display: block;
-    width: 100%;
     height: 430px; /* Altura en ordenador */
     object-fit: contain;
     background: transparent;
-}
-
-/* Ajuste en teléfonos (va al final para que prevalezca en pantallas pequeñas) */
-@media (max-width: 600px) {
-    .photo-carousel-section {
-        padding: 28px 12px;
-    }
-
-    .photo-carousel {
-        max-width: 92vw;
-    }
-
-    #carouselTrack img,
-    .carousel-slide img {
-        height: 340px; /* Altura en teléfono */
-    }
 }
 
 /* Ocultar los puntos inferiores del carrusel */
