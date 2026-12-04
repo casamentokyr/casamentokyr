@@ -30,21 +30,6 @@ body {
     line-height: 1.6;
 }
 
-.hero-img {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center 75%;
-    z-index: 1;
-    animation: zoom-hero 15s ease-in-out infinite alternate;
-}
-
-@media (max-width: 768px) {
-    .hero-img {
-        object-position: center 80%;
-    }
-}
-
 .event-card, .dress-card, .timeline-card-final {
     background: var(--card-bg); /* Azul claro */
     border: 1px solid var(--border-color); /* Borde azul oscuro */
@@ -101,20 +86,38 @@ body {
     overflow: hidden;
 }
 
-.hero-img {
+.hero-img,
+.hero img,
+.portada img,
+header img {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center 75%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    object-position: center 75% !important;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
+}
+
+@media (max-width: 768px) {
+    .hero-img,
+    .hero img,
+    .portada img,
+    header img {
+        object-position: center 80% !important;
+    }
 }
 
 /* --- Overlay para mejorar contraste --- */
 .hero::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: rgba(31, 47, 68, 0.6);
     z-index: 2;
 }
@@ -134,9 +137,9 @@ body {
 }
 
 .hero-top {
-    margin-top: 18px;
+    margin-top: 26px;
     width: 100%;
-    max-width: 680px;
+    max-width: 740px;
 }
 
 .hero-bottom {
@@ -144,13 +147,13 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
 }
 
 .subtitle {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 400;
     color: var(--accent); /* Warm Sand */
     margin-bottom: 10px;
@@ -158,9 +161,9 @@ body {
 
 .hero h1,
 .hero .names {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.55rem, 8.5vw, 4.35rem);
-    line-height: 1.08;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 10vw, 4.9rem);
+    line-height: 1.06;
     font-weight: 600;
     letter-spacing: 0.01em;
     margin: 12px 0 0;
@@ -171,12 +174,13 @@ body {
 .hero .amp {
     color: var(--accent); /* Warm Sand */
     font-style: italic;
-    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-family: 'Playfair Display', Georgia, serif;
     margin: 0 4px;
 }
 
 .date-hero {
-    font-size: 1.8rem;
+    font-size: 2.1rem;
     font-weight: 300;
     letter-spacing: 5px; /* Más espaciado */
     margin-top: 0;
@@ -190,12 +194,13 @@ body {
 .countdown {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    gap: 16px;
     margin-top: 0;
 }
+
 .countdown .circle {
-    width: 85px;
-    height: 85px;
+    width: 94px;
+    height: 94px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid var(--accent); /* Borde color arena */
     border-radius: 50%;
@@ -205,8 +210,19 @@ body {
     align-items: center;
     backdrop-filter: blur(5px);
 }
-.circle span { font-size: 26px; font-weight: bold; color: var(--accent); }
-.circle small { font-size: 8px; text-transform: uppercase; letter-spacing: 1px; color: var(--white); }
+
+.circle span {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.circle small {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+}
 
 /* =========================================
    5. ESTRUCTURA DE SECCIONES BASE
@@ -658,21 +674,51 @@ input:checked + .slider:before { transform: translateX(24px); }
    ========================================= */
 @media screen and (max-width: 600px) {
     .hero-content {
-        padding: 56px 14px 28px;
+        padding: 58px 14px 30px;
     }
 
     .hero-top {
-        margin-top: 10px;
+        margin-top: 16px;
     }
 
     .hero-bottom {
-        gap: 10px;
+        gap: 12px;
     }
 
-    .hero h1 { font-size: 2.5rem; }
-    .date-hero { font-size: 1.25rem; letter-spacing: 3px; }
+    .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .hero h1,
+    .hero .names {
+        font-size: clamp(2.7rem, 12vw, 3.45rem);
+        line-height: 1.08;
+    }
+
+    .date-hero {
+        font-size: 1.45rem;
+        letter-spacing: 3px;
+    }
+
     .section-title { font-size: 1.2rem; }
-    .countdown .circle { width: 65px; height: 65px; }
+
+    .countdown {
+        gap: 12px;
+    }
+
+    .countdown .circle {
+        width: 72px;
+        height: 72px;
+    }
+
+    .circle span {
+        font-size: 24px;
+    }
+
+    .circle small {
+        font-size: 8.5px;
+    }
+
     .parents-container { gap: 20px; }
 
     .event-card .btn-map {
@@ -762,13 +808,6 @@ input:checked + .slider:before { transform: translateX(24px); }
         width: 20px !important;
         height: 20px !important;
     }
-}
-.hero-img,
-.hero img,
-.portada img,
-header img {
-    object-fit: cover !important;
-    object-position: center 75% !important;
 }
 
 .hero,
@@ -1122,7 +1161,6 @@ a.btn-revolut {
         right: 8px;
     }
 }
-
 
 /* Frase delicada debajo de "Temos a Honra de vos Convidar..." */
 .frase-convite-delicada {
