@@ -1010,9 +1010,9 @@ a.btn-revolut {
 .carousel-slide img {
     display: block;
     width: 100%;
-    height: 430px; /* Altura cómoda en computadora */
-    object-fit: cover;
-    object-position: center 25%;
+    height: 430px;
+    object-fit: contain; /* Muestra la foto entera sin recortar bordes */
+    background: rgba(31, 47, 68, 0.45); /* Fondo suave para los bordes cuando la foto es vertical */
 }
 
 .carousel-btn {
