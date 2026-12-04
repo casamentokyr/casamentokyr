@@ -1114,3 +1114,27 @@ a.btn-revolut {
         right: 8px;
     }
 }
+
+
+/* Frase delicada debajo de "Temos a Honra de vos Convidar..." */
+.frase-convite-delicada {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    letter-spacing: 0.02em;
+    color: var(--accent, #D8CFC4);
+    max-width: 560px;
+    margin: 14px auto 0;
+    opacity: 0.95;
+}
+
+@media screen and (max-width: 600px) {
+    .frase-convite-delicada {
+        font-size: 0.94rem;
+        line-height: 1.75;
+        padding: 0 12px;
+        margin-top: 12px;
+    }
+}
