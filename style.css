@@ -1063,7 +1063,24 @@ a.btn-revolut {
     transform: scale(1.15);
 }
 
-/* Ajuste en teléfonos */
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    background: #e6dfd5; /* Arena claro */
+}
+
+#carouselTrack img,
+.carousel-slide img {
+    display: block;
+    width: 100%;
+    height: 430px; /* Altura en ordenador */
+    object-fit: contain;
+    background: #e6dfd5; /* Mismo tono claro detrás de la imagen */
+}
+
+/* Ajuste en teléfonos (va al final para que prevalezca en pantallas pequeñas) */
 @media (max-width: 600px) {
     .photo-carousel-section {
         padding: 28px 12px;
@@ -1075,6 +1092,11 @@ a.btn-revolut {
 
     #carouselTrack img,
     .carousel-slide img {
-        height: 340px;
+        height: 340px; /* Altura en teléfono */
     }
+}
+
+/* Ocultar los puntos inferiores del carrusel */
+.carousel-dots {
+    display: none !important;
 }

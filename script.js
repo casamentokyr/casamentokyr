@@ -307,89 +307,92 @@ function copiarFallback(texto) {
     document.body.removeChild(input);
 }
 
-// Lógica del carrusel de fotos (avance cada 2s + flechas)
-    const track = document.getElementById("carouselTrack");
-    const prevBtn = document.getElementById("carouselPrev");
-    const nextBtn = document.getElementById("carouselNext");
-    const dotsContainer = document.getElementById("carouselDots");
-    const carouselEl = document.querySelector(".photo-carousel");
+// 7. LÓGICA DEL CARRUSEL DE FOTOS (ORDEN ALEATORIO + FLECHAS + AUTOPLAY)
+function barajarSlides(elementos) {
+    const copia = [...elementos];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
 
-    if (track && prevBtn && nextBtn && dotsContainer) {
-        const slides = Array.from(track.children);
-        let currentIndex = 0;
-        let touchStartX = 0;
-        let autoPlayTimer = null;
+const track = document.getElementById("carouselTrack");
+const prevBtn = document.getElementById("carouselPrev");
+const nextBtn = document.getElementById("carouselNext");
+const dotsContainer = document.getElementById("carouselDots");
+const carouselEl = document.querySelector(".photo-carousel");
 
+if (track && prevBtn && nextBtn) {
+    // Mezcla las fotos antes de inicializar el carrusel
+    const slidesAleatorios = barajarSlides(Array.from(track.children));
+    track.innerHTML = "";
+    slidesAleatorios.forEach((slide) => track.appendChild(slide));
+
+    const slides = Array.from(track.children);
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let autoPlayTimer = null;
+
+    if (dotsContainer) {
         dotsContainer.innerHTML = "";
-        slides.forEach((_, idx) => {
-            const dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "carousel-dot" + (idx === 0 ? " is-active" : "");
-            dot.setAttribute("aria-label", `Ir para foto ${idx + 1}`);
-            dot.addEventListener("click", () => {
-                goToSlide(idx);
-                restartAutoPlay();
-            });
-            dotsContainer.appendChild(dot);
-        });
+    }
 
-        const dots = Array.from(dotsContainer.children);
+    function goToSlide(index) {
+        if (!slides.length) return;
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
 
-        function goToSlide(index) {
-            if (!slides.length) return;
-            currentIndex = (index + slides.length) % slides.length;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-            dots.forEach((d, i) => d.classList.toggle("is-active", i === currentIndex));
+    function startAutoPlay() {
+        stopAutoPlay();
+        if (slides.length > 1) {
+            autoPlayTimer = setInterval(() => {
+                goToSlide(currentIndex + 1);
+            }, 3500);
         }
+    }
 
-        function startAutoPlay() {
-            stopAutoPlay();
-            if (slides.length > 1) {
-                autoPlayTimer = setInterval(() => {
-                    goToSlide(currentIndex + 1);
-                }, 3500);
-            }
+    function stopAutoPlay() {
+        if (autoPlayTimer) {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = null;
         }
+    }
 
-        function stopAutoPlay() {
-            if (autoPlayTimer) {
-                clearInterval(autoPlayTimer);
-                autoPlayTimer = null;
-            }
-        }
-
-        function restartAutoPlay() {
-            startAutoPlay();
-        }
-
-        prevBtn.addEventListener("click", () => {
-            goToSlide(currentIndex - 1);
-            restartAutoPlay();
-        });
-
-        nextBtn.addEventListener("click", () => {
-            goToSlide(currentIndex + 1);
-            restartAutoPlay();
-        });
-
-        if (carouselEl) {
-            carouselEl.addEventListener("mouseenter", stopAutoPlay);
-            carouselEl.addEventListener("mouseleave", startAutoPlay);
-        }
-
-        track.addEventListener("touchstart", (e) => {
-            touchStartX = e.touches[0].clientX;
-            stopAutoPlay();
-        }, { passive: true });
-
-        track.addEventListener("touchend", (e) => {
-            const diffX = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(diffX) > 40) {
-                if (diffX < 0) goToSlide(currentIndex + 1);
-                else goToSlide(currentIndex - 1);
-            }
-            restartAutoPlay();
-        }, { passive: true });
-
+    function restartAutoPlay() {
         startAutoPlay();
     }
+
+    prevBtn.addEventListener("click", () => {
+        goToSlide(currentIndex - 1);
+        restartAutoPlay();
+    });
+
+    nextBtn.addEventListener("click", () => {
+        goToSlide(currentIndex + 1);
+        restartAutoPlay();
+    });
+
+    if (carouselEl) {
+        carouselEl.addEventListener("mouseenter", stopAutoPlay);
+        carouselEl.addEventListener("mouseleave", startAutoPlay);
+    }
+
+    track.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        stopAutoPlay();
+    }, { passive: true });
+
+    track.addEventListener("touchend", (e) => {
+        const diffX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diffX) > 40) {
+            if (diffX < 0) goToSlide(currentIndex + 1);
+            else goToSlide(currentIndex - 1);
+        }
+        restartAutoPlay();
+    }, { passive: true });
+
+    goToSlide(0);
+    startAutoPlay();
+}
