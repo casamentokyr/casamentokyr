@@ -1,6 +1,53 @@
 // 1. CONFIGURACIÓN GENERAL
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjuQb6qBEXoQCYkWSL94r87hFRcO2RIdCRpad7PRPBHrJRGixBOinmcJJN0HfvmrgF7A/exec";
-const WEDDING_DATE = new Date("May 22, 2027 11:00:00").getTime();
+const WEDDING_DATE = new Date("March 22, 2020 11:00:00").getTime();
+
+// Fecha límite RSVP: 22 de marzo de 2027 a las 23:59:59
+// Si quieres que cierre al empezar el día 22, cambia "23:59:59" por "00:00:00"
+const RSVP_DEADLINE = new Date("March 22, 2020 23:59:59").getTime();
+
+function estaPlazoCerrado() {
+    return Date.now() > RSVP_DEADLINE;
+}
+
+function mostrarAvisoPlazoCerrado() {
+    const cardStart = document.getElementById("rsvp-card-start");
+    const form = document.getElementById("rsvpForm");
+    const formContainer = document.getElementById("rsvp-form-container");
+
+    if (cardStart) cardStart.style.display = "none";
+    if (form) form.style.display = "none";
+
+    const previo = document.getElementById("rsvp-aviso-estado");
+    if (previo) previo.remove();
+
+    const aviso = document.createElement("div");
+    aviso.id = "rsvp-aviso-estado";
+    aviso.style.padding = "40px 24px";
+    aviso.style.background = "#4f6d8a";
+    aviso.style.borderRadius = "25px";
+    aviso.style.boxShadow = "0 10px 30px rgba(0,0,0,0.15)";
+    aviso.style.margin = "20px auto";
+    aviso.style.maxWidth = "500px";
+    aviso.style.textAlign = "center";
+    aviso.style.border = "1px solid #D8CFC4";
+
+    aviso.innerHTML = `
+        <h2 style="color: #ffffff; margin-bottom: 15px; font-family: 'Playfair Display', serif;">
+            Prazo de confirmação encerrado
+        </h2>
+        <p style="color: #ffffff; font-size: 1.05em; line-height: 1.6;">
+            O prazo para confirmar presença terminou no dia <strong>22 de março de 2027</strong>.<br><br>
+            Para qualquer questão ou alteração, por favor contacta diretamente os noivos.
+        </p>
+        <div style="margin-top: 20px; font-size: 2.2em;">💌</div>
+    `;
+
+    if (formContainer) {
+        formContainer.appendChild(aviso);
+        formContainer.style.display = "block";
+    }
+}
 
 // 2. ANIMACIÓN SCROLL (APARECE SUAVE Y SE MANTIENE VISIBLE)
 const observer = new IntersectionObserver((entries) => {
@@ -46,8 +93,14 @@ function toggleGiftCard() {
 
 // 3. LÓGICA DE RSVP (Ocultar tarjeta, mostrar form)
 function showForm() {
-    document.getElementById("rsvp-card-start").style.display = "none";
-    document.getElementById("rsvp-form-container").style.display = "block";
+    if (estaPlazoCerrado()) {
+        mostrarAvisoPlazoCerrado();
+        return;
+    }
+    const cardStart = document.getElementById("rsvp-card-start");
+    const formContainer = document.getElementById("rsvp-form-container");
+    if (cardStart) cardStart.style.display = "none";
+    if (formContainer) formContainer.style.display = "block";
 }
 
 // 4. CUENTA REGRESIVA
@@ -191,8 +244,13 @@ function mostrarAvisoEnviadoRsvp() {
     }
 }
 
-// 6. LÓGICA RSVP (Carga de datos, bloqueo y Switch integrado)
+// 6. LÓGICA RSVP (Carga de datos, bloqueo por fecha/estado y Switch integrado)
 document.addEventListener("DOMContentLoaded", () => {
+    if (estaPlazoCerrado()) {
+        mostrarAvisoPlazoCerrado();
+        return;
+    }
+
     const btnCerrar = document.getElementById("btnCerrarAvisoRsvp");
     const modal = document.getElementById("rsvpSentModal");
 
@@ -241,6 +299,11 @@ document.addEventListener("DOMContentLoaded", () => {
     fetch(`${SCRIPT_URL}?codigo=${encodeURIComponent(codigo)}`)
         .then(res => res.json())
         .then(data => {
+            if (estaPlazoCerrado()) {
+                mostrarAvisoPlazoCerrado();
+                return;
+            }
+
             const form = document.getElementById("rsvpForm");
             const cardStart = document.getElementById("rsvp-card-start");
             const formContainer = document.getElementById("rsvp-form-container");
@@ -319,6 +382,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             form.addEventListener("submit", async function(e) {
                 e.preventDefault();
+
+                if (estaPlazoCerrado()) {
+                    mostrarAvisoPlazoCerrado();
+                    return;
+                }
+
                 const btn = document.getElementById("btnSubmit");
                 const adultosVal = document.getElementById("adultos").value;
                 const esCancelado = adultosVal === "0";
