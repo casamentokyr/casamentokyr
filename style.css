@@ -94,7 +94,7 @@ header img {
     width: 100%;
     height: 100%;
     object-fit: cover !important;
-    object-position: center 75% !important;
+    object-position: center center !important;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
 }
@@ -104,8 +104,8 @@ header img {
     .hero img,
     .portada img,
     header img {
-        object-position: center bottom !important;
-        animation: zoom-hero 15s ease-in-out infinite alternate !important;
+        object-position: center center !important;
+        animation: zoom-hero-mobile 15s ease-in-out infinite alternate !important;
     }
 }
 
@@ -637,7 +637,12 @@ input:checked + .slider:before { transform: translateX(24px); }
    ========================================= */
 @keyframes zoom-hero {
     0% { transform: scale(1); }
-    100% { transform: scale(1.12); }
+    100% { transform: scale(1.04); }
+}
+
+@keyframes zoom-hero-mobile {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.06); }
 }
 
 @keyframes fade-scale {
@@ -673,57 +678,50 @@ input:checked + .slider:before { transform: translateX(24px); }
    15. MEDIA QUERIES RESPONSIVE
    ========================================= */
 @media screen and (max-width: 600px) {
-    .hero {
-        height: 74vh !important;
-        min-height: 460px !important;
-    }
-
     .hero-content {
-        padding: 38px 14px 20px;
+        padding: 52px 14px 36px;
     }
 
     .hero-top {
-        margin-top: 8px;
+        margin-top: 16px;
     }
 
     .hero-bottom {
-        gap: 10px;
+        gap: 12px;
     }
 
     .subtitle {
-        font-size: 1.25rem;
-        margin-bottom: 4px;
+        font-size: 1.3rem;
     }
 
     .hero h1,
     .hero .names {
-        font-size: clamp(2.1rem, 9.5vw, 2.75rem);
-        line-height: 1.06;
-        margin-top: 4px;
+        font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+        line-height: 1.08;
     }
 
     .date-hero {
-        font-size: 1.35rem;
+        font-size: 1.45rem;
         letter-spacing: 3px;
     }
 
     .section-title { font-size: 1.2rem; }
 
     .countdown {
-        gap: 10px;
+        gap: 12px;
     }
 
     .countdown .circle {
-        width: 60px;
-        height: 60px;
+        width: 62px;
+        height: 62px;
     }
 
     .circle span {
-        font-size: 20px;
+        font-size: 21px;
     }
 
     .circle small {
-        font-size: 8px;
+        font-size: 8.5px;
     }
 
     .parents-container { gap: 20px; }
@@ -812,7 +810,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 .hero,
 .portada,
 header {
-    background-position: center 75% !important;
+    background-position: center center !important;
 }
 
 .gift-back a,
