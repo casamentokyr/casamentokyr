@@ -94,7 +94,7 @@ header img {
     width: 100%;
     height: 100%;
     object-fit: cover !important;
-    object-position: center center !important;
+    object-position: center 75% !important;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
 }
@@ -637,12 +637,12 @@ input:checked + .slider:before { transform: translateX(24px); }
    ========================================= */
 @keyframes zoom-hero {
     0% { transform: scale(1); }
-    100% { transform: scale(1.04); }
+    100% { transform: scale(1.06); }
 }
 
 @keyframes zoom-hero-mobile {
     0% { transform: scale(1); }
-    100% { transform: scale(1.06); }
+    100% { transform: scale(1.08); }
 }
 
 @keyframes fade-scale {
@@ -678,50 +678,56 @@ input:checked + .slider:before { transform: translateX(24px); }
    15. MEDIA QUERIES RESPONSIVE
    ========================================= */
 @media screen and (max-width: 600px) {
+    .hero {
+        height: 100dvh;
+        min-height: 480px;
+    }
+
     .hero-content {
-        padding: 52px 14px 36px;
-    }
-
-    .hero-top {
-        margin-top: 16px;
-    }
-
-    .hero-bottom {
+        padding: calc(24px + env(safe-area-inset-top, 0px)) 14px calc(24px + env(safe-area-inset-bottom, 0px));
         gap: 12px;
     }
 
+    .hero-top {
+        margin-top: 8px;
+    }
+
+    .hero-bottom {
+        gap: 10px;
+    }
+
     .subtitle {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .hero h1,
     .hero .names {
-        font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+        font-size: clamp(2.05rem, 9vw, 2.75rem);
         line-height: 1.08;
     }
 
     .date-hero {
-        font-size: 1.45rem;
+        font-size: 1.3rem;
         letter-spacing: 3px;
     }
 
     .section-title { font-size: 1.2rem; }
 
     .countdown {
-        gap: 12px;
+        gap: 10px;
     }
 
     .countdown .circle {
-        width: 62px;
-        height: 62px;
+        width: 56px;
+        height: 56px;
     }
 
     .circle span {
-        font-size: 21px;
+        font-size: 19px;
     }
 
     .circle small {
-        font-size: 8.5px;
+        font-size: 7.5px;
     }
 
     .parents-container { gap: 20px; }
@@ -810,7 +816,15 @@ input:checked + .slider:before { transform: translateX(24px); }
 .hero,
 .portada,
 header {
-    background-position: center center !important;
+    background-position: center 75% !important;
+}
+
+@media (max-width: 768px) {
+    .hero,
+    .portada,
+    header {
+        background-position: center center !important;
+    }
 }
 
 .gift-back a,
@@ -1174,89 +1188,5 @@ a.btn-revolut {
         line-height: 1.75;
         padding: 0 12px;
         margin-top: 12px;
-    }
-}
-
-/* =========================================
-   17. ADAPTACIÓN MÓVIL ANDROID / iOS (CONTEO COMPLETO AL ENTRAR)
-   ========================================= */
-@media screen and (max-width: 900px) {
-    .hero {
-        height: 100dvh;
-        min-height: 480px;
-        max-height: 920px;
-    }
-
-    .hero-content {
-        padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
-        gap: 12px;
-    }
-
-    .hero-top {
-        margin-top: 6px;
-    }
-
-    .hero-bottom {
-        gap: 10px;
-    }
-
-    .subtitle {
-        font-size: clamp(1.1rem, 3.8vw, 1.45rem);
-        margin-bottom: 4px;
-    }
-
-    .hero h1,
-    .hero .names {
-        font-size: clamp(1.95rem, 8.8vw, 3rem);
-        line-height: 1.06;
-        margin-top: 4px;
-    }
-
-    .date-hero {
-        font-size: clamp(1.15rem, 4.5vw, 1.55rem);
-        letter-spacing: 2.5px;
-    }
-
-    .countdown {
-        gap: clamp(8px, 2.5vw, 14px);
-        flex-wrap: nowrap;
-    }
-
-    .countdown .circle {
-        width: clamp(50px, 14.5vw, 68px);
-        height: clamp(50px, 14.5vw, 68px);
-    }
-
-    .circle span {
-        font-size: clamp(16px, 4.6vw, 22px);
-    }
-
-    .circle small {
-        font-size: clamp(7px, 2vw, 9px);
-    }
-}
-
-@media screen and (max-width: 900px) and (max-height: 680px) {
-    .hero-content {
-        padding-top: calc(12px + env(safe-area-inset-top, 0px));
-        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .hero-top {
-        margin-top: 2px;
-    }
-
-    .hero h1,
-    .hero .names {
-        font-size: clamp(1.75rem, 7.8vw, 2.4rem);
-    }
-
-    .countdown .circle {
-        width: clamp(46px, 13vw, 56px);
-        height: clamp(46px, 13vw, 56px);
-    }
-
-    .circle span {
-        font-size: clamp(15px, 4vw, 19px);
     }
 }
