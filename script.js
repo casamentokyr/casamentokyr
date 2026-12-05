@@ -71,11 +71,12 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// 5. MÚSICA (Intento automático + arranque en primera interacción + botón manual)
+// 5. MÚSICA (Intento automático + arranque al tocar/deslizar + botón manual)
 const music = document.getElementById("music");
 const musicBtn = document.getElementById("music-icon");
 const musicImg = document.getElementById("music-img");
 let isPlaying = false;
+let pausadaPorUsuario = false;
 
 function actualizarEstadoMusica(reproduciendo) {
     isPlaying = reproduciendo;
@@ -84,35 +85,44 @@ function actualizarEstadoMusica(reproduciendo) {
     }
 }
 
-function intentarReproducirMusica() {
-    if (!music || isPlaying) return;
-    music.play().then(() => {
-        actualizarEstadoMusica(true);
-    }).catch(() => {
-        actualizarEstadoMusica(false);
-    });
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-    intentarReproducirMusica();
-});
-
-function activarEnPrimeraInteraccion() {
-    if (!music || isPlaying) return;
-    music.play().then(() => {
-        actualizarEstadoMusica(true);
-        quitarListenersInteraccion();
-    }).catch(() => {});
-}
-
 function quitarListenersInteraccion() {
     document.removeEventListener("click", activarEnPrimeraInteraccion);
     document.removeEventListener("touchstart", activarEnPrimeraInteraccion);
+    document.removeEventListener("touchmove", activarEnPrimeraInteraccion);
     document.removeEventListener("keydown", activarEnPrimeraInteraccion);
 }
 
+async function intentarReproducirMusica(esInteraccionUsuario = false) {
+    if (!music || isPlaying) return;
+    if (!esInteraccionUsuario && pausadaPorUsuario) return;
+
+    try {
+        await music.play();
+        actualizarEstadoMusica(true);
+        quitarListenersInteraccion();
+    } catch (err) {
+        actualizarEstadoMusica(false);
+    }
+}
+
+function activarEnPrimeraInteraccion() {
+    if (pausadaPorUsuario) {
+        quitarListenersInteraccion();
+        return;
+    }
+    intentarReproducirMusica(false);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    if (music) {
+        music.preload = "auto";
+    }
+    intentarReproducirMusica(false);
+});
+
 document.addEventListener("click", activarEnPrimeraInteraccion, { passive: true });
 document.addEventListener("touchstart", activarEnPrimeraInteraccion, { passive: true });
+document.addEventListener("touchmove", activarEnPrimeraInteraccion, { passive: true });
 document.addEventListener("keydown", activarEnPrimeraInteraccion);
 
 if (musicBtn && music) {
@@ -121,10 +131,12 @@ if (musicBtn && music) {
         quitarListenersInteraccion();
 
         if (!isPlaying) {
+            pausadaPorUsuario = false;
             music.play().then(() => {
                 actualizarEstadoMusica(true);
             }).catch(err => console.log("Error:", err));
         } else {
+            pausadaPorUsuario = true;
             music.pause();
             actualizarEstadoMusica(false);
         }
