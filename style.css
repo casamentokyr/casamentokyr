@@ -72,49 +72,68 @@ body {
 /* =========================================
    3. HERO SECTION (PORTADA + ZOOM + CUENTA ATRÁS)
    ========================================= */
-.hero {
+
+
+
+   .hero {
     position: relative;
-    width: 100%;
-    height: 100svh;
+    height: 100vh;
     min-height: 560px;
     display: flex;
     justify-content: center;
     align-items: stretch;
     color: var(--white);
     overflow: hidden;
-    background-color: var(--dark);
 }
 
 .hero-img,
-.hero img {
+.hero img,
+.portada img,
+header img {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center center;
+    object-fit: cover !important;
+    object-position: center 75% !important;
     z-index: 1;
-    transform-origin: center center;
     animation: zoom-hero 15s ease-in-out infinite alternate;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 100dvh;
+        min-height: 520px;
+    }
+
+    .hero-img,
+    .hero img,
+    .portada img,
+    header img {
+        object-position: center center !important;
+        animation: zoom-hero-mobile 15s ease-in-out infinite alternate !important;
+    }
 }
 
 .hero::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(31, 47, 68, 0.58);
+    background: rgba(31, 47, 68, 0.6);
     z-index: 2;
 }
 
 .hero-content {
     position: relative;
     z-index: 3;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    padding: 68px 20px 36px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    padding: 72px 20px 36px;
     width: 100%;
-    max-width: 820px;
+    max-width: 800px;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -123,7 +142,7 @@ body {
 }
 
 .hero-top {
-    margin-top: 20px;
+    margin-top: 26px;
     width: 100%;
     max-width: 740px;
 }
@@ -148,7 +167,7 @@ body {
 .hero h1,
 .hero .names {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.6rem, 6.5vw, 4.9rem);
+    font-size: clamp(2.8rem, 10vw, 4.9rem);
     line-height: 1.06;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -173,6 +192,7 @@ body {
     color: var(--white);
     text-transform: uppercase;
 }
+
 
 /* =========================================
    4. CUENTA REGRESIVA
