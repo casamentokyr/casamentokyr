@@ -71,12 +71,14 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// 5. MÚSICA (Intento automático + arranque al tocar/deslizar + botón manual)
+// 5. MÚSICA (Autoplay + desbloqueo en gesto Android + botón manual)
 const music = document.getElementById("music");
 const musicBtn = document.getElementById("music-icon");
 const musicImg = document.getElementById("music-img");
 let isPlaying = false;
 let pausadaPorUsuario = false;
+let intentandoPlay = false;
+let audioCtx = null;
 
 function actualizarEstadoMusica(reproduciendo) {
     isPlaying = reproduciendo;
@@ -85,27 +87,51 @@ function actualizarEstadoMusica(reproduciendo) {
     }
 }
 
-function quitarListenersInteraccion() {
-    document.removeEventListener("click", activarEnPrimeraInteraccion);
-    document.removeEventListener("touchstart", activarEnPrimeraInteraccion);
-    document.removeEventListener("touchmove", activarEnPrimeraInteraccion);
-    document.removeEventListener("keydown", activarEnPrimeraInteraccion);
+function desbloquearAudioContext() {
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+    } catch (e) {}
 }
 
-async function intentarReproducirMusica(esInteraccionUsuario = false) {
-    if (!music || isPlaying) return;
-    if (!esInteraccionUsuario && pausadaPorUsuario) return;
+function quitarListenersInteraccion() {
+    document.removeEventListener("pointerdown", activarEnGesto);
+    document.removeEventListener("touchstart", activarEnGesto);
+    document.removeEventListener("touchmove", activarEnGesto);
+    document.removeEventListener("scroll", activarEnGesto);
+    document.removeEventListener("click", activarEnGesto);
+    document.removeEventListener("keydown", activarEnGesto);
+}
+
+async function intentarReproducirMusica(forzarPorUsuario = false) {
+    if (!music || isPlaying || intentandoPlay) return;
+    if (!forzarPorUsuario && pausadaPorUsuario) return;
+
+    intentandoPlay = true;
+    desbloquearAudioContext();
 
     try {
+        if (music.readyState === 0) {
+            music.load();
+        }
         await music.play();
         actualizarEstadoMusica(true);
         quitarListenersInteraccion();
     } catch (err) {
         actualizarEstadoMusica(false);
+    } finally {
+        intentandoPlay = false;
     }
 }
 
-function activarEnPrimeraInteraccion() {
+function activarEnGesto() {
     if (pausadaPorUsuario) {
         quitarListenersInteraccion();
         return;
@@ -116,25 +142,27 @@ function activarEnPrimeraInteraccion() {
 window.addEventListener("DOMContentLoaded", () => {
     if (music) {
         music.preload = "auto";
+        music.playsInline = true;
+        music.load();
     }
     intentarReproducirMusica(false);
 });
 
-document.addEventListener("click", activarEnPrimeraInteraccion, { passive: true });
-document.addEventListener("touchstart", activarEnPrimeraInteraccion, { passive: true });
-document.addEventListener("touchmove", activarEnPrimeraInteraccion, { passive: true });
-document.addEventListener("keydown", activarEnPrimeraInteraccion);
+document.addEventListener("pointerdown", activarEnGesto, { passive: true });
+document.addEventListener("touchstart", activarEnGesto, { passive: true });
+document.addEventListener("touchmove", activarEnGesto, { passive: true });
+document.addEventListener("scroll", activarEnGesto, { passive: true });
+document.addEventListener("click", activarEnGesto, { passive: true });
+document.addEventListener("keydown", activarEnGesto);
 
 if (musicBtn && music) {
-    musicBtn.addEventListener("click", (e) => {
+    musicBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
         quitarListenersInteraccion();
 
         if (!isPlaying) {
             pausadaPorUsuario = false;
-            music.play().then(() => {
-                actualizarEstadoMusica(true);
-            }).catch(err => console.log("Error:", err));
+            await intentarReproducirMusica(true);
         } else {
             pausadaPorUsuario = true;
             music.pause();
