@@ -94,7 +94,7 @@ header img {
     width: 100%;
     height: 100%;
     object-fit: cover !important;
-    object-position: center 72% !important;
+    object-position: center 75% !important;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
 }
@@ -104,8 +104,8 @@ header img {
     .hero img,
     .portada img,
     header img {
-        object-position: center 90% !important;
-        animation: zoom-hero-mobile 15s ease-in-out infinite alternate !important;
+        object-position: center bottom !important;
+        animation: zoom-hero 15s ease-in-out infinite alternate !important;
     }
 }
 
@@ -640,11 +640,6 @@ input:checked + .slider:before { transform: translateX(24px); }
     100% { transform: scale(1.12); }
 }
 
-@keyframes zoom-hero-mobile {
-    0% { transform: scale(1.22); }
-    100% { transform: scale(1.45); }
-}
-
 @keyframes fade-scale {
     0% { opacity: 0; transform: scale(0.9); }
     100% { opacity: 1; transform: scale(1); }
@@ -678,50 +673,57 @@ input:checked + .slider:before { transform: translateX(24px); }
    15. MEDIA QUERIES RESPONSIVE
    ========================================= */
 @media screen and (max-width: 600px) {
+    .hero {
+        height: 74vh !important;
+        min-height: 460px !important;
+    }
+
     .hero-content {
-        padding: 52px 14px 36px;
+        padding: 38px 14px 20px;
     }
 
     .hero-top {
-        margin-top: 16px;
+        margin-top: 8px;
     }
 
     .hero-bottom {
-        gap: 12px;
+        gap: 10px;
     }
 
     .subtitle {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
+        margin-bottom: 4px;
     }
 
     .hero h1,
     .hero .names {
-        font-size: clamp(2.15rem, 9.5vw, 2.75rem);
-        line-height: 1.08;
+        font-size: clamp(2.1rem, 9.5vw, 2.75rem);
+        line-height: 1.06;
+        margin-top: 4px;
     }
 
     .date-hero {
-        font-size: 1.45rem;
+        font-size: 1.35rem;
         letter-spacing: 3px;
     }
 
     .section-title { font-size: 1.2rem; }
 
     .countdown {
-        gap: 12px;
+        gap: 10px;
     }
 
     .countdown .circle {
-        width: 62px;
-        height: 62px;
+        width: 60px;
+        height: 60px;
     }
 
     .circle span {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .circle small {
-        font-size: 8.5px;
+        font-size: 8px;
     }
 
     .parents-container { gap: 20px; }
