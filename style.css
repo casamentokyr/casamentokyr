@@ -100,6 +100,11 @@ header img {
 }
 
 @media (max-width: 768px) {
+    .hero {
+        height: 100dvh;
+        min-height: 520px;
+    }
+
     .hero-img,
     .hero img,
     .portada img,
@@ -678,56 +683,50 @@ input:checked + .slider:before { transform: translateX(24px); }
    15. MEDIA QUERIES RESPONSIVE
    ========================================= */
 @media screen and (max-width: 600px) {
-    .hero {
-        height: 100dvh;
-        min-height: 480px;
-    }
-
     .hero-content {
-        padding: calc(24px + env(safe-area-inset-top, 0px)) 14px calc(24px + env(safe-area-inset-bottom, 0px));
-        gap: 12px;
+        padding: calc(44px + env(safe-area-inset-top, 0px)) 14px calc(32px + env(safe-area-inset-bottom, 0px));
     }
 
     .hero-top {
-        margin-top: 8px;
+        margin-top: 14px;
     }
 
     .hero-bottom {
-        gap: 10px;
+        gap: 12px;
     }
 
     .subtitle {
-        font-size: 1.2rem;
+        font-size: 1.3rem;
     }
 
     .hero h1,
     .hero .names {
-        font-size: clamp(2.05rem, 9vw, 2.75rem);
+        font-size: clamp(2.15rem, 9.5vw, 2.75rem);
         line-height: 1.08;
     }
 
     .date-hero {
-        font-size: 1.3rem;
+        font-size: 1.45rem;
         letter-spacing: 3px;
     }
 
     .section-title { font-size: 1.2rem; }
 
     .countdown {
-        gap: 10px;
+        gap: 12px;
     }
 
     .countdown .circle {
-        width: 56px;
-        height: 56px;
+        width: 62px;
+        height: 62px;
     }
 
     .circle span {
-        font-size: 19px;
+        font-size: 21px;
     }
 
     .circle small {
-        font-size: 7.5px;
+        font-size: 8.5px;
     }
 
     .parents-container { gap: 20px; }
