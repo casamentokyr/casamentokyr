@@ -641,8 +641,8 @@ input:checked + .slider:before { transform: translateX(24px); }
 }
 
 @keyframes zoom-hero-mobile {
-    0% { transform: scale(1.12); }
-    100% { transform: scale(1.24); }
+    0% { transform: scale(1.22); }
+    100% { transform: scale(1.45); }
 }
 
 @keyframes fade-scale {
