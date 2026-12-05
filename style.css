@@ -61,15 +61,6 @@ body {
 }
 .music-btn img { width: 22px; height: 22px; }
 
-@media screen and (max-width: 600px) {
-    .music-btn {
-        width: 40px;
-        height: 40px;
-        top: 15px !important;
-        right: 15px !important;
-    }
-}
-
 /* =========================================
    3. HERO SECTION (PORTADA + ZOOM + CUENTA ATRÁS)
    ========================================= */
@@ -83,12 +74,11 @@ body {
     align-items: stretch;
     color: var(--white);
     overflow: hidden;
+    background-position: center center;
 }
 
 .hero-img,
-.hero img,
-.portada img,
-header img {
+.hero img {
     position: absolute;
     top: 0;
     left: 0;
@@ -98,7 +88,7 @@ header img {
     object-position: center center;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
-    will-change: transform;
+    transform-origin: center center;
 }
 
 .hero::after {
@@ -116,7 +106,7 @@ header img {
     position: relative;
     z-index: 3;
     text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-    padding: 72px 20px 36px;
+    padding: 64px 20px 36px;
     width: 100%;
     max-width: 800px;
     height: 100%;
@@ -127,7 +117,7 @@ header img {
 }
 
 .hero-top {
-    margin-top: 26px;
+    margin-top: 20px;
     width: 100%;
     max-width: 740px;
 }
@@ -152,7 +142,7 @@ header img {
 .hero h1,
 .hero .names {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.8rem, 7vw, 4.9rem);
+    font-size: clamp(2.6rem, 6.5vw, 4.9rem);
     line-height: 1.06;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -515,6 +505,7 @@ header img {
 .rsvp-icon { font-size: 4rem; margin-bottom: 20px; display: block; color: var(--accent); }
 .btn-rsvp-open {
     padding: 15px 40px;
+    margin-top: 18px;
     background: var(--primary);
     color: var(--white);
     border: none;
@@ -538,10 +529,6 @@ header img {
     color: #1f2f44 !important;
     margin: 0;
     padding: 5px 0;
-}
-
-.btn-rsvp-open {
-    margin-top: 18px !important;
 }
 
 #rsvp-card-start h3 {
@@ -642,13 +629,14 @@ input:checked + .slider,
 }
 input:checked + .slider:before { transform: translateX(24px); }
 
-.input-readonly, #nombre {
+.input-readonly,
+#nombre {
     background: transparent !important;
-    color: var(--white) !important;
+    color: var(--accent, #D8CFC4) !important;
     border: none !important;
     box-shadow: none !important;
     outline: none !important;
-    font-size: 1.55rem !important;
+    font-size: 1.45rem !important;
     font-family: 'Playfair Display', Georgia, serif !important;
     font-weight: 600 !important;
     letter-spacing: 0.02em !important;
@@ -706,14 +694,19 @@ input:checked + .slider:before { transform: translateX(24px); }
    ========================================= */
 @media screen and (max-width: 768px) {
     .hero-img,
-    .hero img,
-    .portada img,
-    header img {
+    .hero img {
         animation: zoom-hero-mobile 15s ease-in-out infinite alternate;
     }
 }
 
 @media screen and (max-width: 600px) {
+    .music-btn {
+        width: 40px;
+        height: 40px;
+        top: 15px !important;
+        right: 15px !important;
+    }
+
     .hero-content {
         padding: 52px 14px 36px;
     }
@@ -808,7 +801,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 }
 
 /* =========================================
-   16. ANIMACIÓN REVEAL EFECTO SCROLL (CON ESPACIADO ORIGINAL)
+   16. ANIMACIÓN REVEAL EFECTO SCROLL
    ========================================= */
 .section, .fade-in {
     padding: 80px 20px !important;
@@ -824,7 +817,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 }
 
 /* =========================================
-   ESTILO MBWAY DENTRO DE TARJETA REGALO
+   17. TARJETA REGALO (MBWAY, REVOLUT, COPIAR)
    ========================================= */
 .gift-back .mbway-line {
     display: flex !important;
@@ -859,12 +852,6 @@ input:checked + .slider:before { transform: translateX(24px); }
     }
 }
 
-.hero,
-.portada,
-header {
-    background-position: center center !important;
-}
-
 .gift-back a,
 .gift-back a.btn-revolut,
 .gift-back a.btn-revolut:link,
@@ -883,40 +870,12 @@ a.btn-revolut {
     background-color: var(--primary) !important;
     color: var(--white) !important;
     border: none !important;
-    border-top: none !important;
-    border-right: none !important;
-    border-bottom: none !important;
-    border-left: none !important;
     outline: none !important;
     box-shadow: none !important;
     text-decoration: none !important;
     border-radius: 999px !important;
 }
 
-.formulario .campo,
-.formulario .campo label,
-.formulario .switch-container,
-.formulario #textoAlergia {
-    color: var(--white, #ffffff) !important;
-}
-
-.input-readonly,
-#nombre {
-    background: transparent !important;
-    color: var(--accent, #D8CFC4) !important;
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
-    font-size: 1.45rem !important;
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.02em !important;
-    line-height: 1.25 !important;
-    padding: 4px 0 !important;
-    margin-bottom: 12px;
-    pointer-events: none;
-    text-align: left;
-}
 .gift-back .btn-copy,
 .gift-back .btn-copy:link,
 .gift-back .btn-copy:visited,
@@ -971,7 +930,16 @@ a.btn-revolut {
     pointer-events: none !important;
 }
 
-/* Cargando al pulsar Confirmar Presença */
+.formulario .campo,
+.formulario .campo label,
+.formulario .switch-container,
+.formulario #textoAlergia {
+    color: var(--white, #ffffff) !important;
+}
+
+/* =========================================
+   18. MODALES RSVP (CARGA Y ENVÍO)
+   ========================================= */
 .rsvp-loading-overlay {
     position: fixed;
     inset: 0;
@@ -1017,7 +985,6 @@ a.btn-revolut {
     to { transform: rotate(360deg); }
 }
 
-/* Modal centrado en mitad de la pantalla: confirmación enviada a los novios */
 .rsvp-sent-modal {
     position: fixed;
     inset: 0;
@@ -1084,7 +1051,9 @@ a.btn-revolut {
     cursor: pointer;
 }
 
-/* Carrusel de fotos antes de Presença */
+/* =========================================
+   19. CARRUSEL Y FRASE DELICADA
+   ========================================= */
 .photo-carousel-section {
     max-width: 620px;
     margin: 0 auto;
