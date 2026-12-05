@@ -71,10 +71,11 @@ body {
 }
 
 /* =========================================
-   3. HERO SECTION (FECHA + CUENTA ATRÁS ABAJO)
+   3. HERO SECTION (PORTADA + ZOOM + CUENTA ATRÁS)
    ========================================= */
 .hero {
     position: relative;
+    width: 100%;
     height: 100vh;
     min-height: 560px;
     display: flex;
@@ -93,20 +94,11 @@ header img {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover !important;
-    object-position: center center !important;
+    object-fit: cover;
+    object-position: center center;
     z-index: 1;
     animation: zoom-hero 15s ease-in-out infinite alternate;
-}
-
-@media (max-width: 768px) {
-    .hero-img,
-    .hero img,
-    .portada img,
-    header img {
-        object-position: center center !important;
-        animation: zoom-hero-mobile 15s ease-in-out infinite alternate !important;
-    }
+    will-change: transform;
 }
 
 .hero::after {
@@ -160,7 +152,7 @@ header img {
 .hero h1,
 .hero .names {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.8rem, 10vw, 4.9rem);
+    font-size: clamp(2.8rem, 7vw, 4.9rem);
     line-height: 1.06;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -261,6 +253,7 @@ header img {
     border-radius: 25px;
     box-shadow: 0 15px 40px rgba(0,0,0,0.05);
     max-width: 500px;
+    width: 100%;
     margin: 0 auto;
     border: 1px solid var(--border-color);
     text-align: center !important;
@@ -302,7 +295,8 @@ header img {
     padding: 40px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    width: 320px;
+    max-width: 320px;
+    width: 100%;
     margin: 0 auto;
     cursor: pointer;
     border: 1px solid var(--border-color);
@@ -371,6 +365,7 @@ header img {
 .itinerary-card {
     background: var(--card-bg);
     max-width: 800px;
+    width: 100%;
     margin: 0 auto;
     padding: 30px 10px;
     border-radius: 25px;
@@ -462,7 +457,8 @@ header img {
 }
 .gift-card {
     background-color: transparent !important;
-    width: 320px;
+    max-width: 320px;
+    width: 100%;
     height: 420px;
     position: relative;
     transform-style: preserve-3d !important;
@@ -508,7 +504,7 @@ header img {
    12. RSVP & FORMULARIO
    ========================================= */
 .rsvp-section { background-color: var(--dark); }
-.rsvp-container { max-width: 500px; margin: 0 auto; }
+.rsvp-container { max-width: 500px; width: 100%; margin: 0 auto; }
 .rsvp-card-start {
     background: var(--card-bg);
     padding: 50px 30px;
@@ -706,8 +702,17 @@ input:checked + .slider:before { transform: translateX(24px); }
 .close-text { color: var(--white); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; font-family: 'Montserrat', sans-serif; }
 
 /* =========================================
-   15. MEDIA QUERIES RESPONSIVE
+   15. MEDIA QUERIES RESPONSIVE (UNIFICADO WEB Y MÓVIL)
    ========================================= */
+@media screen and (max-width: 768px) {
+    .hero-img,
+    .hero img,
+    .portada img,
+    header img {
+        animation: zoom-hero-mobile 15s ease-in-out infinite alternate;
+    }
+}
+
 @media screen and (max-width: 600px) {
     .hero-content {
         padding: 52px 14px 36px;
@@ -736,7 +741,7 @@ input:checked + .slider:before { transform: translateX(24px); }
         letter-spacing: 3px;
     }
 
-    .section-title { font-size: 1.2rem; }
+    .section-title { font-size: 1.35rem; margin-bottom: 32px; }
 
     .countdown {
         gap: 12px;
@@ -757,6 +762,10 @@ input:checked + .slider:before { transform: translateX(24px); }
 
     .parents-container { gap: 20px; }
 
+    .event-card {
+        padding: 36px 20px;
+    }
+
     .event-card .btn-map {
         width: 130px !important;
         height: 35px !important;
@@ -764,7 +773,19 @@ input:checked + .slider:before { transform: translateX(24px); }
         margin: 12px 3px 20px 3px !important;
     }
 
-    .gift-card { width: 280px; height: 380px; }
+    .dress-card {
+        padding: 30px 20px;
+    }
+
+    .rsvp-card-start {
+        padding: 36px 20px;
+    }
+
+    .formulario {
+        padding: 28px 20px;
+    }
+
+    .gift-card { max-width: 280px; height: 380px; }
 
     .itinerary-card { padding: 15px 5px; }
     .timeline-item { width: 50%; padding: 5px 10px; }
