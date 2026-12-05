@@ -1189,3 +1189,22 @@ a.btn-revolut {
         margin-top: 12px;
     }
 }
+
+.rsvp-deadline-note {
+    margin-top: 14px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(31, 47, 68, 0.08);
+    border: 1px solid rgba(31, 47, 68, 0.22);
+    color: var(--primary, #1f2f44);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: inline-block;
+}
+
+.rsvp-deadline-note strong {
+    font-weight: 700;
+    color: var(--primary, #1f2f44);
+}

@@ -1,10 +1,10 @@
 // 1. CONFIGURACIÓN GENERAL
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjuQb6qBEXoQCYkWSL94r87hFRcO2RIdCRpad7PRPBHrJRGixBOinmcJJN0HfvmrgF7A/exec";
-const WEDDING_DATE = new Date("March 22, 2020 11:00:00").getTime();
+const WEDDING_DATE = new Date("May 22, 2027 11:00:00").getTime();
 
 // Fecha límite RSVP: 22 de marzo de 2027 a las 23:59:59
 // Si quieres que cierre al empezar el día 22, cambia "23:59:59" por "00:00:00"
-const RSVP_DEADLINE = new Date("March 22, 2020 23:59:59").getTime();
+const RSVP_DEADLINE = new Date("March 22, 2027 23:59:59").getTime();
 
 function estaPlazoCerrado() {
     return Date.now() > RSVP_DEADLINE;
